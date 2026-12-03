@@ -86,7 +86,7 @@ def audit_repo(path):
     name = os.path.basename(path)
     drifts = []
 
-    if not KEBAB_RE.match(name):
+    if not KEBAB_RE.match(name) and not name.endswith(".github.io"):
         drifts.append("naming:not-kebab-case")
 
     if not os.path.isfile(os.path.join(path, "AGENTS.md")):
