@@ -1,0 +1,22 @@
+[tools]
+hk = "2.11.0"
+"aqua:jdx/jactionlint" = "2.6.0"
+zizmor = "1.31.1"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.lint-scripts]
+run = "shellcheck scripts/*.sh"
+
+[tasks.lint-workflows]
+run = """
+jactionlint --profile default .github/workflows/*.yml templates/common/.github/workflows/*.yml templates/go-cli/.github/workflows/*.yml templates/typescript/.github/workflows/*.yml
+zizmor --no-online-audits .github/workflows templates/common/.github/workflows templates/go-cli/.github/workflows templates/typescript/.github/workflows
+"""
+
+[tasks.conventions]
+run = "bash scripts/check-conventions.sh ."
+
+[tasks.gate]
+run = ["mise run lint-scripts ::: lint-workflows ::: conventions"]

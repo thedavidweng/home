@@ -1,0 +1,46 @@
+[tools]
+go = "1.27.4"
+gofumpt = "0.12.0"
+golangci-lint = "2.15.0"
+hk = "2.11.0"
+"aqua:jdx/jactionlint" = "2.6.0"
+zizmor = "1.31.1"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.fmt]
+run = "gofumpt -extra -w ."
+
+[tasks.build]
+run = "go build ./..."
+
+[tasks.test]
+run = "go test -coverpkg=./... -coverprofile=coverage.out ./..."
+
+[tasks.lint]
+run = "golangci-lint run"
+
+[tasks.lint-workflows]
+run = """
+jactionlint --profile default .github/workflows/*.yml
+zizmor --no-online-audits .github/workflows
+"""
+
+[tasks.conventions]
+run = '''
+for f in CLAUDE.md GEMINI.md .cursorrules .windsurfrules .clinerules; do
+  if [ -e "$f" ]; then echo "forbidden per-tool agent file: $f (use AGENTS.md)"; exit 1; fi
+done
+files=$(find cmd internal -name '*.go' ! -name '*_test.go' 2>/dev/null)
+if [ -n "$files" ]; then
+  total=$(cat $files | grep -cv '^[[:space:]]*$' || true)
+  comments=$(cat $files | grep -E '^[[:space:]]*//' | grep -cvE '^[[:space:]]*//(go:|nolint)' || true)
+  if [ "$total" -gt 0 ] && [ "$comments" -gt $((total * 5 / 100)) ]; then
+    echo "comment budget exceeded: $comments comment lines > 5% of $total code lines"; exit 1
+  fi
+fi
+'''
+
+[tasks.gate]
+run = ["mise run fmt", "mise run build ::: test ::: lint ::: lint-workflows ::: conventions"]

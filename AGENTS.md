@@ -1,0 +1,59 @@
+# Personal Engineering Standards
+
+Canonical agent instructions for `home` and every `thedavidweng` repository.
+
+- Run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
+- Keep one root `AGENTS.md` per repository. Do not create `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
+- Keep this repository public and machine-agnostic: use relative paths only and never store personal directories, emails, tokens, or private host details.
+- Task-specific references:
+  - [Full engineering standards](docs/standards.md)
+  - [Developer profile and anti-patterns](docs/developer-profile.md)
+  - [Domain docs](docs/agents/domain.md)
+  - [Issue tracker and Wayfinding](docs/agents/issue-tracker.md)
+  - [Triage labels](docs/agents/triage-labels.md)
+
+## Core Principles
+
+Ask in order and stop at the first "yes":
+
+1. Does this need to exist?
+2. Can the standard library, first-party platform API, or an installed dependency solve it?
+3. Otherwise, write the smallest working implementation.
+
+- No fallback code, defensive wrappers, speculative abstractions, dead code, or placeholder implementations.
+- Separate domain logic from UI and framework layers where practical.
+- Never silently degrade or swallow failures at trust boundaries or data-write paths.
+
+## Git and Post-Merge Cleanup
+
+- Use Conventional Commits and Semantic Versioning.
+- Do work on dedicated branches (`feat/`, `fix/`, etc.) and deliver through pull requests.
+- Commit with the user's configured Git identity. Never add an agent as author or co-author, and never put agent names in branch names or commits.
+- After merging a PR:
+  1. Delete the merged local branch and remote branch.
+  2. Remove temporary worktrees (`git worktree remove` / `git worktree prune`).
+  3. Fast-forward `main` to `origin/main`.
+
+## Documentation and Domain Model
+
+- Implementation code is the authority for runtime behavior.
+- Store domain terms in root `GLOSSARY.md` (or `GLOSSARY-MAP.md` for multi-context repos), created lazily. Zero implementation details in the glossary.
+- Record durable trade-off decisions in `docs/adr/NNNN-slug.md` only when hard to reverse, surprising without context, and a genuine trade-off.
+- Organize human docs with Diátaxis (Tutorials, How-to guides, Reference, Explanation).
+- Track future work in GitHub Issues, never in permanent planning `.md` files. Remove stale or superseded docs.
+- `CHANGELOG.md` is owned by `release-please`. Never edit it by hand.
+- Write technical prose in concise, active-voice English (ASD-STE100 spirit). Deliverables describe final state only, without draft or review-round chatter.
+
+## Quality and Security Gates
+
+- Every repo uses `mise.toml` with a `gate` task and `hk.pkl` running `mise run gate` on `pre-push`.
+- Keep non-test comments under 5% of non-blank lines (excluding `//go:`, `//nolint`, and shebangs). Explain *why*, never *what*.
+- Pin every GitHub Action `uses:` to a full 40-character commit SHA with `# vX.Y.Z`.
+- Set top-level `permissions: {}` (or read-only), `persist-credentials: false`, `timeout-minutes`, and `concurrency` in workflows.
+- Lint workflows with `jactionlint --profile default` and `zizmor`.
+- Configure weekly Dependabot updates with `cooldown: default-days: 7` and grouped `github-actions` minor/patch updates.
+- Test real product behavior and critical contracts. Never generate defensive or coverage-gaming tests. Verify real user flows and report verification scope honestly.
+
+## Naming
+
+- Use `kebab-case` for repository names, CLI binaries, and doc filenames. Do not grandfather drifting names; plan compatibility-safe migrations.
