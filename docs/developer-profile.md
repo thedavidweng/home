@@ -48,3 +48,19 @@ Recurring corrections from coding-agent sessions now locked into repository rule
 | Defensive testing | Mirroring constants or testing getters to pad coverage | Test real contracts, security boundaries, and flows |
 | Documentation bloat | Accumulating stale specs, plans, and duplicate rules | Single source of truth; delete superseded docs |
 | Configuration drift | Legacy repos skipping `mise`, `hk`, or SHA pinning | Detect with `scripts/audit-repos.sh` and migrate |
+
+## Taste and Craft
+
+- **Engineering Taste** (Matt Pocock spirit): deep modules with narrow interfaces, explicit domain terms in `GLOSSARY.md`, minimal high-signal tests, direct concise prose with zero fluff.
+- **Design and UI Taste** (Emil Kowalski spirit): native platform feel, purposeful interruptible motion (never sluggish keyboard animations or decorative bloat), readable sans-serif typography (avoid display serifs and generic AI templates), plain user-facing copy, IME-safe inputs, discoverable primary controls, and real-device verification across mobile and desktop.
+
+## Living Skill Routing
+
+Route work by domain and preferred source rather than hardcoding static skill rosters, so upstream skill additions and updates take effect automatically:
+
+| Domain | Preferred Skill Source | Discovery Rule |
+| --- | --- | --- |
+| Software engineering, architecture, testing, review | Matt Pocock (`mattpocock/skills`) | Inspect currently installed engineering skills; do not hardcode a static list |
+| UI design, interaction polish, motion, gestures | Emil Kowalski's design-engineering skills | Inspect currently installed design/motion skills; do not hardcode a static list |
+| Repo maintenance, CI slimming, release ops | `thedavidweng/skills` | Inspect installed maintenance skills first |
+| *(Extensible)* Future domains | Add row by domain + source | Keep routing principle-based as new skill packs are installed |

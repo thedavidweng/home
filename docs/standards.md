@@ -59,3 +59,11 @@ Non-negotiable rules for all repositories. Existing repositories that deviate ar
 - Test real product behavior, security boundaries, data integrity, and public CLI/API contracts.
 - Never add tests solely to raise coverage percentages or mirror constants.
 - Distinguish clearly between build pass, automated test pass, and real-device/live verification. Never fabricate verification claims.
+
+## 8. Skill Discovery and Extensibility
+
+- Route skills by **domain and preferred author/source** rather than exhaustive static checklists:
+  - Engineering, domain modeling, specs, testing, and review: Matt Pocock's installed skills.
+  - Design, UI craft, micro-interactions, motion, and gestures: Emil Kowalski's installed skills.
+  - Maintenance and personal workflows: `thedavidweng/skills`.
+- Discover installed skills dynamically at runtime so upstream additions and updates apply automatically. Keep rules open for new domains by adding `(domain -> source)` entries without hardcoding brittle skill rosters.

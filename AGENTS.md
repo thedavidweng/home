@@ -66,3 +66,13 @@ Ask in order and stop at the first "yes":
 ## Naming
 
 - Use `kebab-case` for repository names, CLI binaries, and doc filenames. Do not grandfather drifting names; plan compatibility-safe migrations.
+
+## Taste and Skill Routing
+
+- **Dynamic discovery**: Before non-trivial work, inspect the currently installed skills for the domain rather than relying on a static list. Installed skill sets expand and update upstream.
+- **Engineering and architecture** (domain modeling, specs, grilling, TDD, refactoring, code review, PRs, repo conventions): prefer **Matt Pocock's** installed skill set.
+- **Design, UI, and motion** (interface polish, micro-interactions, animations, choreography, gestures, responsive/mobile-native feel, UI stress-testing): prefer **Emil Kowalski's** installed skill set.
+- **Personal and maintenance workflows**: prefer `thedavidweng/skills` when applicable.
+- **Taste baseline**:
+  - *Engineering*: deep modules, explicit domain vocabulary, minimal high-signal tests, zero slop or fluff.
+  - *Design*: native platform feel, readable sans-serif typography, tactile interruptible motion, optical alignment, IME-safe and accessible controls, zero generic AI templates.
