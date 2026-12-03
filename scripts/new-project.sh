@@ -43,6 +43,8 @@ cp "$HOME_DIR/configs/hk.pkl" "$TARGET_DIR/hk.pkl"
 cp "$HOME_DIR/configs/dependabot.yml" "$TARGET_DIR/.github/dependabot.yml"
 
 cp -R "$HOME_DIR/templates/common/." "$TARGET_DIR/"
+mkdir -p "$TARGET_DIR/docs/agents"
+cp -R "$HOME_DIR/docs/agents/." "$TARGET_DIR/docs/agents/"
 cp -R "$HOME_DIR/templates/$STACK/." "$TARGET_DIR/"
 
 if [ "$STACK" = "go-cli" ]; then
@@ -97,5 +99,7 @@ else
   echo "  bun install"
 fi
 echo "  mise run gate"
+echo "  npx skills add mattpocock/skills -a codex   # add emilkowalski/skills for UI projects"
+echo "  mkdir -p .claude && ln -sfn ../.agents/skills .claude/skills"
 echo "  gh repo create thedavidweng/$NAME --public --source . --remote origin"
 echo "  for l in needs-triage needs-info ready-for-agent ready-for-human wontfix; do gh label create \"\$l\"; done"
