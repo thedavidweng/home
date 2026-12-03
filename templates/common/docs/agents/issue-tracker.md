@@ -13,6 +13,18 @@ Issues and specs for this repository live in GitHub Issues. Use the `gh` CLI for
 
 Infer the repository from `git remote -v`; `gh` resolves it automatically inside a clone.
 
+## Attachments (`gh --attach`)
+
+Upload screenshots or recordings directly on PRs and issues instead of pasting raw external URLs:
+
+```sh
+gh pr create --attach './before.png#Before' --attach './after.png#After'
+gh pr comment <number> --attach './fix.png#Verified state'
+gh issue create --attach './repro.png#Error state'
+```
+
+If the body already references `![alt](./before.png)`, `gh` rewrites the path to the uploaded GitHub asset URL automatically.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.**

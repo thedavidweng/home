@@ -26,13 +26,22 @@ Ask in order and stop at the first "yes":
 
 ## Git and Post-Merge Cleanup
 
+- Sync before starting work: `git pull --ff-only` on `main`, and sync/rebase active feature branches before writing code.
+- Clone with `git clone --depth 1 <url>` by default; run `git fetch --unshallow` (or `--deepen=<n>`) only when commit history is needed.
+- Commit and push incrementally in small, self-contained logical slices as work progresses.
 - Use Conventional Commits and Semantic Versioning.
 - Do work on dedicated branches (`feat/`, `fix/`, etc.) and deliver through pull requests.
+- Attach UI or visual proof natively with `gh pr create --attach '<file>#<alt>'` (or `gh pr comment <n> --attach '<file>#<alt>'`).
 - Commit with the user's configured Git identity. Never add an agent as author or co-author, and never put agent names in branch names or commits.
 - After merging a PR:
   1. Delete the merged local branch and remote branch.
   2. Remove temporary worktrees (`git worktree remove` / `git worktree prune`).
   3. Fast-forward `main` to `origin/main`.
+
+## Tooling and Workspace
+
+- Use Cloudflare's `cf` CLI instead of `wrangler` (`cf cli search "<task>"` to discover commands, `cf migrate` for legacy Wrangler configs). Keep Cloudflare DNS changes in `dnscontrol` GitOps only; never mutate DNS manually via web, API, or `cf`.
+- Keep own repositories directly under `<workspace>/<kebab-case-repo>`. Place all third-party repositories and forks under `<workspace>/fork/` (never loose in workspace root or ad-hoc subdirectories). Keep workspace root free of stray logs, temp files, duplicate clones, and archived repos.
 
 ## Documentation and Domain Model
 

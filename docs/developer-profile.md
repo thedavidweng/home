@@ -19,6 +19,7 @@ Design-driven, Agent-first, Standards-oriented, Minimalist Software Engineering.
 | Apple native apps | Swift + SwiftUI + Apple frameworks | Minimize third-party packages |
 | Automation and data | Python + `uv` | Reproducible scripts, no manual virtualenv management |
 | Systems and hardware | Rust or C/C++ | Respect target SDK/ABI and compile-time/binary-size budgets |
+| Cloudflare | `cf` CLI + `dnscontrol` | `cf` over `wrangler` (`cf cli search`, `cf migrate`); DNS via `dnscontrol` GitOps |
 | Toolchain and hooks | `mise` + `hk` | Global `mise` + per-repo `mise.toml` and `hk.pkl` |
 
 ## Promoted Agent Reminders
@@ -32,6 +33,10 @@ Recurring corrections from coding-agent sessions now locked into repository rule
 5. **ASD-STE100 + Final-State Deliverables**: Short active-voice sentences; omit draft/review chatter.
 6. **Workflow hygiene**: Pin all GitHub Actions to 40-char SHAs (`# vX.Y.Z`), lint with `jactionlint` + `zizmor`, keep Dependabot 7-day cooldown.
 7. **Agent identity hygiene**: Commit with user's Git identity; never add agent co-author trailers or agent names in branches.
+8. **`cf` CLI over `wrangler`**: Use `cf cli search "<task>"` and `cf migrate`; keep DNS changes in `dnscontrol`.
+9. **Visual proof with `gh --attach`**: Use `gh pr create --attach '<file>#<alt>'` / `gh pr comment --attach` / `gh issue create --attach` for screenshots and videos.
+10. **Pre-dev sync & incremental push**: Run `git pull --ff-only` before starting work; commit and push small logical slices while building.
+11. **Shallow clone & `fork/` hygiene**: Default to `git clone --depth 1`; keep all third-party repos and forks strictly under `<workspace>/fork/`.
 
 ## Anti-Patterns to Reject
 

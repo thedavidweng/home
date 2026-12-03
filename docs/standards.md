@@ -26,14 +26,25 @@ Non-negotiable rules for all repositories. Existing repositories that deviate ar
 - Write technical English in ASD-STE100 spirit: short sentences, active voice, one topic per sentence, one term per concept.
 - Deliver final-state artifacts; exclude draft history, review rounds, and superseded wording unless writing an ADR.
 
-## 4. Git and Post-Merge Cleanup
+## 4. Git, Modern CLI Defaults, and Post-Merge Cleanup
 
+- Sync before starting work (`git pull --ff-only` on `main`, sync/rebase active branches).
+- Clone with `git clone --depth 1 <url>` by default; unshallow only when history is required.
+- Commit and push incrementally in small, self-contained logical slices.
 - Conventional Commits with module scopes where clear (`feat(cli): ...`, `fix(sync): ...`) and Semantic Versioning.
 - Deliver non-trivial changes via feature branches (`feat/`, `fix/`, `chore/`) and pull requests.
+- Attach PR/issue screenshots and videos natively via `gh pr create --attach '<file>#<alt>'`, `gh pr comment <n> --attach '<file>#<alt>'`, or `gh issue create --attach '<file>#<alt>'`. Require visual attachments on UI/frontend PRs.
+- Use Cloudflare's `cf` CLI instead of `wrangler` (`cf cli search "<task>"`, `cf migrate` for legacy `wrangler.toml`/`wrangler.jsonc` configs). DNS changes stay strictly in `dnscontrol` GitOps.
 - Never add agent co-author trailers or agent identifiers to commits or branches.
 - Immediately after merging a PR: delete the local and remote feature branches, remove temporary worktrees, and fast-forward `main`.
 
-## 5. Quality Gates and Supply-Chain Security
+## 5. Workspace Hygiene
+
+- Keep own repositories directly at `<workspace>/<kebab-case-repo>`.
+- Place all third-party repositories and forks strictly under `<workspace>/fork/` (never loose in workspace root or ad-hoc `*-work/upstream/` directories).
+- Keep workspace root free of stray logs, temp files, duplicate clones of the same remote, and locally cached archived repos.
+
+## 6. Quality Gates and Supply-Chain Security
 
 - Every repository defines `mise.toml` with `[tasks.gate]` and `hk.pkl` running `mise run gate` on `pre-push`.
 - Non-test source files stay within a 5% comment budget (excluding `//go:`, `//nolint`, and shebangs). Comments explain *why*, never *what*.
@@ -43,7 +54,7 @@ Non-negotiable rules for all repositories. Existing repositories that deviate ar
 - Pass `jactionlint --profile default` and `zizmor`.
 - Configure `.github/dependabot.yml` with weekly schedule, `cooldown: default-days: 7`, and grouped `github-actions` minor/patch updates.
 
-## 6. Testing and Verification
+## 7. Testing and Verification
 
 - Test real product behavior, security boundaries, data integrity, and public CLI/API contracts.
 - Never add tests solely to raise coverage percentages or mirror constants.

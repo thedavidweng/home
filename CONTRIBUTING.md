@@ -4,10 +4,10 @@ Personal operating procedure across all repositories.
 
 ## Branch and PR Lifecycle
 
-1. Create a short-lived branch from `main` (`feat/<topic>`, `fix/<topic>`, `chore/<topic>`).
-2. Make Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `ci:`, `chore:`) with module scopes where helpful (`feat(cli): ...`).
+1. Sync `main` before starting: `git switch main && git pull --ff-only`, then create a short-lived branch (`feat/<topic>`, `fix/<topic>`, `chore/<topic>`).
+2. Commit and push incrementally in small logical slices using Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `ci:`, `chore:`) with module scopes (`feat(cli): ...`).
 3. Keep `mise run gate` green locally (`pre-push` enforces this via `hk`).
-4. Open a PR with a concise summary of what changed and how it was verified.
+4. Open a PR with a concise summary of what changed and how it was verified. Attach screenshots or recordings for UI changes using `gh pr create --attach '<file>#<alt>'` (or `gh pr comment <n> --attach '<file>#<alt>'`).
 5. After merge, clean up immediately:
    ```sh
    git switch main

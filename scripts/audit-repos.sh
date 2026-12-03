@@ -3,6 +3,7 @@ set -euo pipefail
 
 JSON_MODE=0
 SINGLE_REPO=""
+OWNER=""
 WORKSPACE=".."
 
 while [ $# -gt 0 ]; do
@@ -16,8 +17,13 @@ while [ $# -gt 0 ]; do
       SINGLE_REPO="$2"
       shift 2
       ;;
+    --owner)
+      [ $# -ge 2 ] || { echo "ERROR: --owner requires a username" >&2; exit 1; }
+      OWNER="$2"
+      shift 2
+      ;;
     -h|--help)
-      echo "Usage: $0 [--json] [--repo <path> | <workspace-dir>]"
+      echo "Usage: $0 [--json] [--owner <user>] [--repo <path> | <workspace-dir>]"
       exit 0
       ;;
     *)
@@ -27,26 +33,41 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-python3 - "$JSON_MODE" "$SINGLE_REPO" "$WORKSPACE" <<'PY'
+python3 - "$JSON_MODE" "$SINGLE_REPO" "$OWNER" "$WORKSPACE" <<'PY'
 import json
 import os
 import re
 import subprocess
 import sys
+from collections import Counter
 
 json_mode = sys.argv[1] == "1"
 single_repo = sys.argv[2]
-workspace = sys.argv[3]
+owner_arg = sys.argv[3].lower()
+workspace = sys.argv[4]
 
 IGNORE_DIRS = {
     "node_modules", ".venv", "venv", "dist", "build", "target",
     "fork", "forks", "any2jb-work", "personal", "s20u-ghostlock",
     ".worktrees", "worktrees", ".git", "vendor", "Pods", ".cache",
 }
+WORKSPACE_ALLOWED_NON_GIT = {".DS_Store", ".agents", "fork", "forks"}
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)")
 SHA_RE = re.compile(r"@[0-9a-f]{40}$")
 FORBIDDEN_AGENT_FILES = ["CLAUDE.md", "GEMINI.md", ".cursorrules", ".windsurfrules", ".clinerules"]
+
+def normalize_remote(url):
+    url = url.strip()
+    if url.startswith("git@github.com:"):
+        url = "https://github.com/" + url[len("git@github.com:"):]
+    if url.endswith(".git"):
+        url = url[:-4]
+    return url.lower()
+
+def remote_owner(norm_url):
+    m = re.match(r"^https?://[^/]+/([^/]+)/[^/]+$", norm_url)
+    return m.group(1) if m else ""
 
 def find_repos(root):
     repos = []
@@ -143,6 +164,18 @@ def audit_repo(path):
         ).decode().splitlines()
         if len(worktrees) > 1:
             drifts.append(f"git:extra-worktrees({len(worktrees)})")
+        dirty = subprocess.check_output(
+            ["git", "-C", path, "status", "--porcelain"],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip()
+        if dirty:
+            drifts.append("git:dirty")
+        behind = subprocess.check_output(
+            ["git", "-C", path, "rev-list", "--count", "HEAD..@{u}"],
+            stderr=subprocess.DEVNULL,
+        ).decode().strip()
+        if behind.isdigit() and int(behind) > 0:
+            drifts.append(f"git:behind({behind})")
     except Exception:
         pass
 
@@ -152,15 +185,75 @@ def audit_repo(path):
         "drifts": drifts,
     }
 
-targets = [single_repo] if single_repo else find_repos(workspace)
-results = [audit_repo(p) for p in targets]
+def audit_workspace(root, owner_override):
+    root = os.path.abspath(root)
+    issues = []
+    remote_map = {}
+    owners = Counter()
+    top_repos = []
+
+    for entry in sorted(os.listdir(root)):
+        if entry in WORKSPACE_ALLOWED_NON_GIT:
+            continue
+        p = os.path.join(root, entry)
+        if not os.path.isdir(p):
+            issues.append(f"stray:file:{entry}")
+            continue
+        if not os.path.exists(os.path.join(p, ".git")):
+            issues.append(f"stray:non-git-dir:{entry}")
+            continue
+        try:
+            rem = subprocess.check_output(
+                ["git", "-C", p, "remote", "get-url", "origin"],
+                stderr=subprocess.DEVNULL,
+            ).decode().strip()
+        except Exception:
+            rem = ""
+        norm = normalize_remote(rem) if rem else ""
+        if norm:
+            remote_map.setdefault(norm, []).append(entry)
+            o = remote_owner(norm)
+            if o:
+                owners[o] += 1
+        top_repos.append((entry, norm))
+
+    dominant_owner = owner_override or (owners.most_common(1)[0][0] if owners else "")
+    for norm, names in sorted(remote_map.items()):
+        if len(names) > 1:
+            issues.append(f"duplicate:remote:{','.join(names)} -> {norm}")
+    if dominant_owner:
+        for entry, norm in top_repos:
+            o = remote_owner(norm)
+            if o and o != dominant_owner:
+                issues.append(f"misplaced:non-own-repo:{entry} ({norm} belongs in fork/)")
+    return issues
+
+if single_repo:
+    results = [audit_repo(single_repo)]
+    if json_mode:
+        print(json.dumps(results, indent=2))
+    else:
+        r = results[0]
+        detail = "-" if not r["drifts"] else ", ".join(r["drifts"])
+        print(f"Audited 1 repos: {1 if r['status'] == 'PASS' else 0} PASS, {0 if r['status'] == 'PASS' else 1} DRIFT")
+        print(f"{r['status']:5} | {r['repo']:28} | {detail}")
+    sys.exit(0)
+
+results = [audit_repo(p) for p in find_repos(workspace)]
+ws_issues = audit_workspace(workspace, owner_arg)
 
 if json_mode:
-    print(json.dumps(results, indent=2))
+    print(json.dumps({"repos": results, "workspace_issues": ws_issues}, indent=2))
 else:
     passed = sum(1 for r in results if r["status"] == "PASS")
     print(f"Audited {len(results)} repos: {passed} PASS, {len(results) - passed} DRIFT")
     for r in results:
         detail = "-" if not r["drifts"] else ", ".join(r["drifts"])
         print(f"{r['status']:5} | {r['repo']:28} | {detail}")
+    print(f"\nWorkspace hygiene ({len(ws_issues)} issues):")
+    if not ws_issues:
+        print("  CLEAN")
+    else:
+        for issue in ws_issues:
+            print(f"  - {issue}")
 PY
