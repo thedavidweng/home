@@ -42,3 +42,14 @@ Concrete rules for all `thedavidweng` repositories. Drifting repos are migrated,
 
 - Test real behavior, security boundaries, and public contracts; never pad coverage or fabricate verification claims.
 - Install project-level skills by reference (`npx skills add <pkg> -a codex` into `.agents/skills/` + gitignored `.claude/skills -> ../.agents/skills`); never copy upstream skill prose into repo docs.
+
+## 7. Sweeping Multi-Repo Changes
+
+Run cross-repo migrations and audits from `home`:
+
+1. Identify target repos via `./scripts/audit-repos.sh --json ..` or [docs/repos.md](repos.md).
+2. Shallow-clone missing targets (`git clone --depth 1`) to `../<repo>`; fast-forward clean existing targets (`git pull --ff-only`, never overwrite dirty trees).
+3. Work on a dedicated branch (or isolated worktree for parallel agents) inside each target repo.
+4. Pass each target repo's own `mise run gate` and open one Conventional-Commit PR per repo.
+5. After merge: delete local/remote branches, remove worktrees, and fast-forward `main`.
+6. Return to `home` and re-run `./scripts/audit-repos.sh ..` to confirm drift decreased.

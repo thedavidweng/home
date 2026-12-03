@@ -18,6 +18,8 @@ This repository is public and portable. It stores zero machine paths, personal e
 
 ## Quickstart
 
+Run agents from `home` to inspect or change sibling repositories under `../<repo>` (see [docs/repos.md](docs/repos.md)).
+
 Scaffold a new project in the parent workspace:
 
 ```sh
@@ -43,6 +45,7 @@ mise run gate
 - [CONTRIBUTING.md](CONTRIBUTING.md): Branch, PR, release, and naming workflow
 - [GLOSSARY.md](GLOSSARY.md): Domain vocabulary
 - [docs/standards.md](docs/standards.md): Full engineering contract
+- [docs/repos.md](docs/repos.md): Active repository catalog (public and private)
 - [docs/developer-profile.md](docs/developer-profile.md): Developer profile and anti-patterns
 - [docs/adr/](docs/adr/): Architecture Decision Records
 - [configs/](configs/): Shared config sources copied into new projects

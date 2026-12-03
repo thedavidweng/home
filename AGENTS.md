@@ -8,11 +8,20 @@ Canonical index for `home` and `thedavidweng` repositories. Load only the refere
 - Keep one root `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
 - Keep `home` public and portable: relative paths only, zero machine paths, emails, or secrets.
 
+## Multi-Repo Launchpad
+
+Run agents from `home`. Sibling own repos live at `../<repo>`; third-party repos and forks live at `../fork/<repo>`.
+
+- If an own repo is missing locally: `git clone --depth 1 git@github.com:thedavidweng/<repo>.git ../<repo>`
+- Core OS pointers: `../.github` (shared workflows), `../skills` (agent skills), `../dotfiles` (private machine config), `../infra` (private servers), `../dnscontrol` (private DNS), `../memory-wiki` (private wiki), `../homebrew-tap` (packages).
+- Full active catalog (public + private) and sweeping multi-repo change rules: [docs/repos.md](docs/repos.md) and [docs/standards.md](docs/standards.md).
+
 ## Index
 
 | Need | Read |
 | --- | --- |
-| Engineering, git, CLI, security, and hygiene rules | [docs/standards.md](docs/standards.md) |
+| Full active repository catalog (public + private) | [docs/repos.md](docs/repos.md) |
+| Engineering, git, CLI, security, hygiene, and sweeping-change rules | [docs/standards.md](docs/standards.md) |
 | Branch, PR, `gh --attach`, and post-merge workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Stack defaults, skill routing, and anti-patterns | [docs/developer-profile.md](docs/developer-profile.md) |
 | Domain vocabulary (`GLOSSARY.md`) and ADRs (`docs/adr/`) | [docs/agents/domain.md](docs/agents/domain.md) |
