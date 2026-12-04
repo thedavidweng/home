@@ -33,7 +33,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-python3 - "$JSON_MODE" "$SINGLE_REPO" "$OWNER" "$WORKSPACE" <<'PY'
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+python3 - "$JSON_MODE" "$SINGLE_REPO" "$OWNER" "$WORKSPACE" "$SCRIPT_DIR" <<'PY'
 import json
 import os
 import re
@@ -45,6 +46,7 @@ json_mode = sys.argv[1] == "1"
 single_repo = sys.argv[2]
 owner_arg = sys.argv[3].lower()
 workspace = sys.argv[4]
+script_dir = sys.argv[5]
 
 IGNORE_DIRS = {
     "node_modules", ".venv", "venv", "dist", "build", "target",
@@ -55,7 +57,6 @@ WORKSPACE_ALLOWED_NON_GIT = {".DS_Store", ".agents", "fork", "forks"}
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)")
 SHA_RE = re.compile(r"@[0-9a-f]{40}$")
-FORBIDDEN_AGENT_FILES = ["CLAUDE.md", "GEMINI.md", ".cursorrules", ".windsurfrules", ".clinerules"]
 
 def normalize_remote(url):
     url = url.strip()
@@ -89,12 +90,20 @@ def audit_repo(path):
     if not KEBAB_RE.match(name) and not name.endswith(".github.io"):
         drifts.append("naming:not-kebab-case")
 
-    if not os.path.isfile(os.path.join(path, "AGENTS.md")):
-        drifts.append("missing:AGENTS.md")
-
-    for f in FORBIDDEN_AGENT_FILES:
-        if os.path.exists(os.path.join(path, f)):
-            drifts.append(f"forbidden:{f}")
+    checker = ["bash", os.path.join(script_dir, "check-agent-entrypoint.sh")]
+    if os.path.realpath(path) == os.path.realpath(os.path.join(script_dir, "..")):
+        checker.append("--allow-starter")
+    result = subprocess.run([*checker, path], capture_output=True, text=True)
+    if result.returncode:
+        details = result.stderr.splitlines() or ["could not run entrypoint checker"]
+        for detail in details:
+            prefix, _, rule = detail.partition(": ")
+            if detail == "FAIL: expected a regular root AGENTS.md":
+                drifts.append("missing:AGENTS.md")
+            elif prefix == "FAIL" and rule.startswith(("competing agent rules: ", "competing agent instructions: ")):
+                drifts.append("forbidden:" + rule.split(": ", 1)[1])
+            else:
+                drifts.append(f"agents:{detail}")
 
     if os.path.exists(os.path.join(path, "CONTEXT.md")):
         drifts.append("legacy:CONTEXT.md")

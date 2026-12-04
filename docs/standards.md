@@ -4,7 +4,7 @@ Concrete rules for all `thedavidweng` repositories. Drifting repos are migrated,
 
 ## 1. Layout and Naming
 
-- Single root `AGENTS.md`; forbid `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, and `.clinerules`.
+- Agent entrypoint drift is checked by [the convention gate](../scripts/check-agent-entrypoint.sh).
 - Domain vocabulary in root `GLOSSARY.md` (or `GLOSSARY-MAP.md`), ADRs in `docs/adr/NNNN-slug.md`, agent adapters in `docs/agents/`.
 - Gitignore `.scratch/` for spikes and temporary research.
 - Use ecosystem-native source layouts (`cmd/`+`internal/`, `src/`+`tests/`, `Sources/`+`Tests/`).

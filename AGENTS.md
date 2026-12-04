@@ -1,38 +1,5 @@
-# Personal Engineering OS
+# Home
 
-Canonical index for `home` and `thedavidweng` repositories. Load only the referenced file needed for the current task.
+Keep this repository public and machine-agnostic. Put private machine configuration in its owning repository. Starter projects must work without a checkout of `home`.
 
-## Always-On Invariants
-
-- Run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
-- Keep one root `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
-- Keep `home` public and portable: relative paths only, zero machine paths, emails, or secrets.
-
-## Multi-Repo Launchpad
-
-Run agents from `home`. Sibling own repos live at `../<repo>`; third-party repos and forks live at `../fork/<repo>`.
-
-- If an own repo is missing locally: `git clone --depth 1 git@github.com:thedavidweng/<repo>.git ../<repo>`
-- Core OS pointers: `../.github` (shared workflows), `../skills` (agent skills), `../dotfiles` (private machine config), `../infra` (private servers), `../dnscontrol` (private DNS), `../memory-wiki` (private wiki), `../homebrew-tap` (packages).
-- Full active catalog (public + private) and sweeping multi-repo change rules: [docs/repos.md](docs/repos.md) and [docs/standards.md](docs/standards.md).
-
-## Index
-
-| Need | Read |
-| --- | --- |
-| Full active repository catalog (public + private) | [docs/repos.md](docs/repos.md) |
-| Engineering, git, CLI, security, hygiene, and sweeping-change rules | [docs/standards.md](docs/standards.md) |
-| Branch, PR, `gh --attach`, and post-merge workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Stack defaults, skill routing, and anti-patterns | [docs/developer-profile.md](docs/developer-profile.md) |
-| Domain vocabulary (`GLOSSARY.md`) and ADRs (`docs/adr/`) | [docs/agents/domain.md](docs/agents/domain.md) |
-| Issue tracker (`gh`) and attachments | [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md) |
-| Issue triage label mapping | [docs/agents/triage-labels.md](docs/agents/triage-labels.md) |
-
-## Skill Routing (Reference Only)
-
-Discover installed skills dynamically at runtime; never copy upstream skill prose into repo docs.
-
-- **Engineering, architecture, specs, testing, review**: `mattpocock/skills`
-- **Design, UI polish, micro-interactions, motion, gestures**: `emilkowalski/skills`
-- **Maintenance, CI slimming, personal workflows**: `thedavidweng/skills`
-- **Project-level install**: `npx skills add <owner/repo> -a codex`, plus gitignored symlink `.claude/skills -> ../.agents/skills`.
+For multi-repo changes, consult the [repository catalog](docs/repos.md) and open a separate PR per affected repository.
