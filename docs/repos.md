@@ -44,25 +44,27 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 
 | Repo | Path | Visibility | Stack | Purpose |
 | --- | --- | --- | --- | --- |
-| `OpenKara` | `../OpenKara` | Public | Rust / TypeScript | Desktop karaoke app with local AI stem separation |
+| `openkara` | `../openkara` | Public | Rust / TypeScript | Desktop karaoke app with local AI stem separation |
 | `openkara-sources` | `../openkara-sources` | Public | JavaScript | Signed OpenKara streaming source index |
+| `openkara-community-sources` | `../openkara-community-sources` | Public | JavaScript | Community streaming source plugins for OpenKara |
 | `openkara-models` | `../openkara-models` | Public | Python | ONNX model conversion pipeline for OpenKara |
-| `OpenLoop` | `../OpenLoop` | Public | Swift / TS | Local ACE-Step music generation desktop app |
+| `openloop` | `../openloop` | Public | Swift / TS | Local ACE-Step music generation desktop app |
+| `anmote` | `../anmote` | Private | Rust | Remote control and desktop companion app |
 | `sukiru` | `../sukiru` | Public | Swift / SwiftUI | Native macOS skill inspector and manager |
 | `apple-say` | `../apple-say` | Public | Swift / SwiftUI | Native macOS offline TTS |
 | `vapourfly` | `../vapourfly` | Public | Rust | Steam library playlist manager and GUI |
 | `sdf-flash-gui` | `../sdf-flash-gui` | Public | Rust | Optical drive firmware dump/flash GUI |
-| `ArchiveMediaDrive` | `../ArchiveMediaDrive` | Public | C# | Media archive provider for Emby/Jellyfin/Kodi |
-| `DeckPad` | `../DeckPad` | Public | Python / TS | Decky plugin |
+| `archive-media-drive` | `../archive-media-drive` | Public | C# | Media archive provider for Emby/Jellyfin/Kodi |
+| `deckpad` | `../deckpad` | Public | Python / TS | Decky plugin |
 | `strudel-tui` | `../strudel-tui` | Public | TypeScript | Terminal live coding interface for Strudel |
 | `lyric-romanizer` | `../lyric-romanizer` | Public | TypeScript | Multi-script lyric detection and romanization |
 | `opencard-db` | `../opencard-db` | Public | TypeScript | Credit card metadata and Cloudflare Workers API |
 | `adp-calendar` | `../adp-calendar` | Public | TypeScript | Sync ADP schedule to Google Calendar |
 | `metrix-bar` | `../metrix-bar` | Public | JavaScript | Metrix.Bar dashboards |
 | `rackix` | `../rackix` | Private | TypeScript | Purchasing, sales, inventory, and settlement app |
-| `RideWatch` | `../RideWatch` | Private | Swift | iOS app |
+| `ridewatch` | `../ridewatch` | Private | Swift | iOS app |
 | `ridewatch-builds` | `../ridewatch-builds` | Public | Python | Public signed iOS build automation |
-| `LibreMKV` | `../LibreMKV` | Private | Rust | Optical media tool |
+| `libremkv` | `../libremkv` | Private | Rust | Optical media tool |
 | `fatal-drive` | `../fatal-drive` | Private | JS / WebGPU | Browser vehicle combat game |
 | `club-kitchen-app` | `../club-kitchen-app` | Private | TypeScript | Web application |
 | `leonida-radio` | `../leonida-radio` | Private | TypeScript | Web application |
@@ -75,8 +77,8 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 
 | Repo | Path | Visibility | Stack | Purpose |
 | --- | --- | --- | --- | --- |
-| `KaiUpdater` | `../KaiUpdater` | Public | C++ | Decentralized Switch 2 homebrew update manager |
-| `KaiBench` | `../KaiBench` | Public | C++ | Benchmark suite |
+| `kaiupdater` | `../kaiupdater` | Public | C++ | Decentralized Switch 2 homebrew update manager |
+| `kaibench` | `../kaibench` | Public | C++ | Benchmark suite |
 | `kailocale` | `../kailocale` | Public | C++ | Native Switch 2 system language switcher |
 | `wiliwili-plus` | `../wiliwili-plus` | Public (fork) | C++ | Active Switch / cross-platform media player |
 | `ns2-drive-uploader` | `../ns2-drive-uploader` | Private | C / C++ | Switch 2 NRO uploader to Google Drive |
