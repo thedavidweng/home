@@ -42,6 +42,12 @@ expect_fail 'CLAUDE.md' bash "$gate" "$checkout"
 audit=$(bash "$root/scripts/audit-repos.sh" --json --repo "$checkout")
 grep -Fq 'forbidden:CLAUDE.md' <<< "$audit"
 git -C "$checkout" rm -q -f CLAUDE.md
+mkdir -p "$checkout/generated/runtime"
+touch "$checkout/generated/runtime/AGENTS.md"
+bash "$gate" "$checkout"
+git -C "$checkout" add generated/runtime/AGENTS.md
+expect_fail 'generated/runtime/AGENTS.md' bash "$gate" "$checkout"
+git -C "$checkout" rm -q -f generated/runtime/AGENTS.md
 mkdir -p "$checkout/src"
 printf '// unnecessary comment\nexport {};\n' > "$checkout/src/lib.ts"
 expect_fail 'comment budget exceeded' bash "$gate" "$checkout"
