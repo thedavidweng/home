@@ -23,19 +23,7 @@ zizmor --no-online-audits .github/workflows
 """
 
 [tasks.conventions]
-run = '''
-for f in CLAUDE.md GEMINI.md .cursorrules .windsurfrules .clinerules; do
-  if [ -e "$f" ]; then echo "forbidden per-tool agent file: $f (use AGENTS.md)"; exit 1; fi
-done
-files=$(find src -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.js' -o -name '*.jsx' \) ! -name '*.test.*' ! -name '*.spec.*' 2>/dev/null)
-if [ -n "$files" ]; then
-  total=$(cat $files | grep -cv '^[[:space:]]*$' || true)
-  comments=$(cat $files | grep -cE '^[[:space:]]*(//|/\*|\*)' || true)
-  if [ "$total" -gt 0 ] && [ "$comments" -gt $((total * 5 / 100)) ]; then
-    echo "comment budget exceeded: $comments comment lines > 5% of $total code lines"; exit 1
-  fi
-fi
-'''
+run = "bash scripts/check-conventions.sh ."
 
 [tasks.gate]
 run = ["mise run check ::: test ::: build ::: lint-workflows ::: conventions"]

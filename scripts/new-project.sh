@@ -40,6 +40,8 @@ mkdir -p "$TARGET_DIR/.github/workflows"
 cp "$HOME_DIR/configs/.editorconfig" "$TARGET_DIR/.editorconfig"
 cp "$HOME_DIR/configs/.gitignore" "$TARGET_DIR/.gitignore"
 cp "$HOME_DIR/configs/hk.pkl" "$TARGET_DIR/hk.pkl"
+mkdir -p "$TARGET_DIR/scripts"
+cp "$HOME_DIR/scripts/check-agent-entrypoint.sh" "$HOME_DIR/scripts/check-conventions.sh" "$TARGET_DIR/scripts/"
 cp "$HOME_DIR/configs/dependabot.yml" "$TARGET_DIR/.github/dependabot.yml"
 
 cp -R "$HOME_DIR/templates/common/." "$TARGET_DIR/"
