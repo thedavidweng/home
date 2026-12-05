@@ -25,8 +25,8 @@ rm "$exported/AGENTS.md"
 touch "$exported/AGENTS.md" "$exported/templates/common/AGENTS.md" "$exported/vendor/foo/CLAUDE.md"
 bash "$gate" --allow-starter "$exported"
 expect_fail 'templates/common/AGENTS.md' bash "$gate" "$exported"
-mkdir -p "$exported/docs examples/.cursor/rules/deep"
-for file in 'AGENTS.md' 'CLAUDE.md' 'GEMINI.md' 'AGENTS.override.md' '.cursorrules' '.windsurfrules' '.clinerules' '.cursor/rules/deep/policy.mdc'; do
+mkdir -p "$exported/docs examples/.cursor/rules/deep" "$exported/docs examples/nested/.clinerules"
+for file in 'AGENTS.md' 'CLAUDE.md' 'GEMINI.md' 'AGENTS.override.md' '.cursorrules' '.windsurfrules' '.clinerules' '.cursor/rules/deep/policy.mdc' 'nested/.clinerules/style.md'; do
   touch "$exported/docs examples/$file"
   expect_fail "$file" bash "$gate" --allow-starter "$exported"
   rm "$exported/docs examples/$file"
@@ -35,6 +35,17 @@ done
 checkout="$tmp/checkout"
 git init -q "$checkout"
 touch "$checkout/AGENTS.md" "$checkout/CLAUDE.md"
+git -C "$checkout" add AGENTS.md
+git -C "$checkout" -c user.name=Test -c user.email=test@example.invalid commit -qm fixture
+git -C "$checkout" rm --cached -q AGENTS.md
+expect_fail 'regular root AGENTS.md' bash "$gate" "$checkout"
+git -C "$checkout" add AGENTS.md
+rm "$checkout/AGENTS.md"
+ln -s missing "$checkout/AGENTS.md"
+git -C "$checkout" add AGENTS.md
+rm "$checkout/AGENTS.md"
+touch "$checkout/AGENTS.md"
+expect_fail 'regular root AGENTS.md' bash "$gate" "$checkout"
 git -C "$checkout" add AGENTS.md
 bash "$gate" "$checkout"
 git -C "$checkout" add CLAUDE.md

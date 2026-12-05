@@ -27,6 +27,14 @@ trap 'rm -f "$paths"' EXIT
 if prefix=$(git -C "$root" rev-parse --show-prefix 2>/dev/null) && [[ -z "$prefix" ]]; then
   # The index is what hooks and CI review. Ignore local generated files.
   git -C "$root" ls-files --cached -z > "$paths"
+  if [[ -s "$paths" ]] || git -C "$root" rev-parse --verify -q HEAD >/dev/null; then
+    entry=$(git -C "$root" ls-files --stage -- AGENTS.md)
+    regular_index_entry=$'^100(644|755) [0-9a-f]+ 0\tAGENTS[.]md$'
+    if [[ ! "$entry" =~ $regular_index_entry ]]; then
+      printf '%s\n' 'FAIL: expected a regular root AGENTS.md' >&2
+      failed=1
+    fi
+  fi
 else
   (cd "$root" && find . \
     \( -type d \( -name .git -o -name node_modules -o -name vendor -o -name dist -o -name build -o -name .venv -o -name .scratch \) -prune \) -o \
@@ -41,7 +49,7 @@ while IFS= read -r -d '' path; do
       [[ "$allow_starter" == 1 ]] && continue ;;
   esac
   case "$path" in
-    .cursor/rules|.cursor/rules/*|*/.cursor/rules|*/.cursor/rules/*)
+    .cursor/rules|.cursor/rules/*|*/.cursor/rules|*/.cursor/rules/*|.clinerules/*|*/.clinerules/*)
       printf 'FAIL: competing agent rules: %s\n' "$path" >&2
       failed=1
       continue ;;
