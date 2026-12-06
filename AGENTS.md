@@ -5,6 +5,7 @@ Canonical index for `home` and `thedavidweng` repositories. Load only the refere
 ## Always-On Invariants
 
 - Run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
+- Sync before work (`git pull --ff-only`), then commit and push completed work in small Conventional-Commit slices without waiting to be asked.
 - Keep one root `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
 - Keep `home` public and portable: relative paths only, zero machine paths, emails, or secrets.
 
