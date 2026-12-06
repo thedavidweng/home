@@ -1,0 +1,30 @@
+# Machine Environment: Tailnet and Secrets
+
+How an agent discovers what machines exist and how it fetches secrets. Nothing here is machine-specific; everything is resolved at runtime.
+
+## Tailnet (Tailscale)
+
+All workstations and servers are on one Tailscale tailnet. Never hardcode device names or `100.x` addresses in a repository — inventory changes and `home` is public. Discover live:
+
+```sh
+tailscale status          # all devices: name, IP, OS, online/offline, exit nodes
+tailscale status --json   # machine-readable, includes tags and TailscaleIPs
+tailscale ping <device>   # verify reachability before SSH/rsync/docker context work
+```
+
+- Device details (roles, what runs where) live in the private `../infra` repo (server Docker Compose stacks) and `../dotfiles` repo (workstation setup). Clone on demand per `docs/repos.md` if they are absent locally.
+- Servers are reachable by their tailnet hostname directly (e.g. `ssh <device>`) when the local tailnet is up.
+
+## Secrets (Bitwarden Secrets Manager, `bws`)
+
+Secrets are never committed, never written to files in any repository, and never echoed into logs or chat. Fetch them at runtime with the `bws` CLI:
+
+```sh
+bws project list                # discover projects (names + IDs)
+bws secret list <project-id>    # discover secret keys in a project
+bws secret get <secret-id>      # fetch one value (JSON; parse with jq -r .value)
+```
+
+- `bws` requires `BWS_ACCESS_TOKEN`. Token provisioning, project inventory, and machine-account permissions are machine-specific and documented in the private `../dotfiles` README ("Bitwarden Secrets Manager" section) — read it first and use the token source it designates for agents. If `../dotfiles` is absent or documents no usable token, stop and ask the user; do not search the filesystem for tokens on your own.
+- Prefer `bws secret list`/`get` over asking the user to paste secrets. Reference secrets by key name, never by value.
+- If a needed secret does not exist yet, tell the user the exact key name and project to create; do not invent fallback storage.
