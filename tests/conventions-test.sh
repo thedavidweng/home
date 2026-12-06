@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="$(cd "$(dirname "$0")/.." && pwd)"
+root="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 gate="$root/scripts/check-conventions.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
