@@ -7,7 +7,7 @@ zizmor = "1.31.1"
 postinstall = "hk install --mise"
 
 [tasks.lint-scripts]
-run = "shellcheck scripts/*.sh"
+run = "shellcheck scripts/*.sh tests/*.sh"
 
 [tasks.lint-workflows]
 run = """
@@ -16,7 +16,10 @@ zizmor --no-online-audits .github/workflows templates/common/.github/workflows t
 """
 
 [tasks.conventions]
-run = "bash scripts/check-conventions.sh ."
+run = "bash scripts/check-conventions.sh --allow-starter ."
+
+[tasks.test]
+run = "bash tests/conventions-test.sh"
 
 [tasks.gate]
-run = ["mise run lint-scripts ::: lint-workflows ::: conventions"]
+run = ["mise run lint-scripts ::: lint-workflows ::: conventions ::: test"]

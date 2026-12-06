@@ -4,6 +4,7 @@ Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidw
 
 ## 1. Layout and Naming
 
+- Agent entrypoint drift is checked by [the convention gate](../scripts/check-agent-entrypoint.sh).
 - Domain vocabulary in root `GLOSSARY.md` (or `GLOSSARY-MAP.md`), ADRs in `docs/adr/NNNN-slug.md`, agent adapters in `docs/agents/`.
 - Gitignore `.scratch/` for spikes and temporary research.
 - Use ecosystem-native source layouts (`cmd/`+`internal/`, `src/`+`tests/`, `Sources/`+`Tests/`).

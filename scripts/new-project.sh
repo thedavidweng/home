@@ -25,9 +25,9 @@ if [[ ! "$NAME" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
   exit 1
 fi
 
-HOME_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+HOME_DIR="$(CDPATH='' cd -- "$(dirname "$0")/.." && pwd)"
 mkdir -p "$PARENT_DIR"
-PARENT_ABS="$(cd "$PARENT_DIR" && pwd)"
+PARENT_ABS="$(CDPATH='' cd -- "$PARENT_DIR" && pwd)"
 TARGET_DIR="$PARENT_ABS/$NAME"
 
 if [ -e "$TARGET_DIR" ]; then
@@ -40,6 +40,8 @@ mkdir -p "$TARGET_DIR/.github/workflows"
 cp "$HOME_DIR/configs/.editorconfig" "$TARGET_DIR/.editorconfig"
 cp "$HOME_DIR/configs/.gitignore" "$TARGET_DIR/.gitignore"
 cp "$HOME_DIR/configs/hk.pkl" "$TARGET_DIR/hk.pkl"
+mkdir -p "$TARGET_DIR/scripts"
+cp "$HOME_DIR/scripts/check-agent-entrypoint.sh" "$HOME_DIR/scripts/check-conventions.sh" "$TARGET_DIR/scripts/"
 cp "$HOME_DIR/configs/dependabot.yml" "$TARGET_DIR/.github/dependabot.yml"
 
 cp -R "$HOME_DIR/templates/common/." "$TARGET_DIR/"
