@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-SCRIPT_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
+SCRIPT_DIR="$(CDPATH='' cd -- "$(dirname "$0")" && pwd)"
 python3 - "$JSON_MODE" "$SINGLE_REPO" "$OWNER" "$WORKSPACE" "$SCRIPT_DIR" <<'PY'
 import json
 import os

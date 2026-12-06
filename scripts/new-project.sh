@@ -25,9 +25,9 @@ if [[ ! "$NAME" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
   exit 1
 fi
 
-HOME_DIR="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+HOME_DIR="$(CDPATH='' cd -- "$(dirname "$0")/.." && pwd)"
 mkdir -p "$PARENT_DIR"
-PARENT_ABS="$(CDPATH= cd -- "$PARENT_DIR" && pwd)"
+PARENT_ABS="$(CDPATH='' cd -- "$PARENT_DIR" && pwd)"
 TARGET_DIR="$PARENT_ABS/$NAME"
 
 if [ -e "$TARGET_DIR" ]; then
