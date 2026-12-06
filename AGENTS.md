@@ -4,10 +4,10 @@ Canonical index for `home` and `thedavidweng` repositories. Load only the refere
 
 ## Always-On Invariants
 
-- Run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
-- Sync before work (`git pull --ff-only`), then commit and push completed work in small Conventional-Commit slices without waiting to be asked.
-- Keep one root `AGENTS.md`. Never create `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, or `.clinerules`.
-- Keep `home` public and portable: relative paths only, zero machine paths, emails, or secrets.
+- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
+- **Gate**: run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
+- **CLI & PRs**: attach UI PR/issue screenshots natively (`gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`); use `cf` CLI for Cloudflare (not `wrangler`) and `dnscontrol` GitOps for DNS.
+- **Code, Docs & Hygiene**: code is source of truth; track future work in GitHub Issues (no permanent plan files); test real behavior without padding coverage. Keep one root `AGENTS.md` (no `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`), keep `..` free of stray files (use `.scratch/` or `/tmp/`), and keep `home` public and portable (relative paths only, zero machine paths, emails, or secrets).
 
 ## Multi-Repo Launchpad
 

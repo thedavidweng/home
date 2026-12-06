@@ -1,49 +1,25 @@
 # Engineering Standards
 
-Concrete rules for all `thedavidweng` repositories. Drifting repos are migrated, not grandfathered.
+Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidweng` repositories. Always-on git, CLI, testing, and workspace defaults live in [AGENTS.md](../AGENTS.md). Drifting repos are migrated, not grandfathered.
 
 ## 1. Layout and Naming
 
-- Single root `AGENTS.md`; forbid `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, and `.clinerules`.
 - Domain vocabulary in root `GLOSSARY.md` (or `GLOSSARY-MAP.md`), ADRs in `docs/adr/NNNN-slug.md`, agent adapters in `docs/agents/`.
 - Gitignore `.scratch/` for spikes and temporary research.
 - Use ecosystem-native source layouts (`cmd/`+`internal/`, `src/`+`tests/`, `Sources/`+`Tests/`).
 - Use `kebab-case` for repos, CLIs, and doc filenames (keep standard root files like `AGENTS.md`, `GLOSSARY.md`, `README.md`, `CONTRIBUTING.md`).
+- `CHANGELOG.md` is owned by `release-please`; organize human docs with Diátaxis; write concise, active-voice technical English (ASD-STE100 spirit) and deliver final-state artifacts only.
 
-## 2. Documentation
-
-- Code is the source of truth for runtime behavior; `CHANGELOG.md` is owned by `release-please`.
-- Organize human docs with Diátaxis; track future work in GitHub Issues (`docs/agents/triage-labels.md`), never permanent planning files.
-- Write concise, active-voice technical English (ASD-STE100 spirit); deliver final-state artifacts only.
-
-## 3. Git and Modern CLI Defaults
-
-- Sync before work (`git pull --ff-only`); clone with `git clone --depth 1 <url>` by default.
-- Commit and push incrementally in small logical slices using Conventional Commits and Semantic Versioning.
-- Never add agent co-author trailers or agent names to commits or branches.
-- Attach UI PR/issue screenshots natively via `gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`.
-- Use Cloudflare's `cf` CLI (`cf cli search "<task>"`, `cf migrate`) instead of `wrangler`; keep DNS in `dnscontrol` GitOps.
-- After PR merge: delete local and remote feature branches, remove temporary worktrees, fast-forward `main`.
-
-## 4. Workspace Hygiene
-
-- Keep own repos at `<workspace>/<kebab-case-repo>`; place all third-party repos and forks strictly under `<workspace>/fork/`.
-- Keep workspace root free of stray logs, temp files, duplicate remotes, and cached archived repos.
-
-## 5. Quality Gates and Supply-Chain Security
+## 2. Quality Gates and Supply-Chain Security
 
 - Every repo defines `mise.toml` (`[tasks.gate]`) and `hk.pkl` (`pre-push` runs `mise run gate`).
 - Keep non-test comments under 5% of non-blank lines (excluding `//go:`, `//nolint`, `#!`); explain *why*, never *what*.
 - Reuse `thedavidweng/.github` workflows; pin every `uses:` to a 40-char commit SHA (`# vX.Y.Z`).
 - Set top-level `permissions: {}` (or read-only), `persist-credentials: false`, `timeout-minutes`, and `concurrency`.
 - Pass `jactionlint --profile default` and `zizmor`; configure weekly Dependabot with `cooldown: default-days: 7` and grouped `github-actions` minor/patch updates.
-
-## 6. Testing and Skill References
-
-- Test real behavior, security boundaries, and public contracts; never pad coverage or fabricate verification claims.
 - Install project-level skills by reference (`npx skills add <pkg> -a codex` into `.agents/skills/` + gitignored `.claude/skills -> ../.agents/skills`); never copy upstream skill prose into repo docs.
 
-## 7. Sweeping Multi-Repo Changes
+## 3. Sweeping Multi-Repo Changes
 
 Run cross-repo migrations and audits from `home`:
 
