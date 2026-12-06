@@ -13,7 +13,7 @@ if [[ $# -gt 1 ]]; then
 fi
 ROOT="${1:-.}"
 ERRORS=0
-if ! bash "$SCRIPT_DIR/check-agent-entrypoint.sh" "${allow_starter[@]}" "$ROOT"; then
+if ! bash "$SCRIPT_DIR/check-agent-entrypoint.sh" ${allow_starter[@]+"${allow_starter[@]}"} "$ROOT"; then
   ERRORS=$((ERRORS + 1))
 fi
 

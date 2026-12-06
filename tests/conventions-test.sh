@@ -36,7 +36,7 @@ checkout="$tmp/checkout"
 git init -q "$checkout"
 touch "$checkout/AGENTS.md" "$checkout/CLAUDE.md"
 git -C "$checkout" add AGENTS.md
-git -C "$checkout" -c user.name=Test -c user.email=test@example.invalid commit -qm fixture
+git -C "$checkout" -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit -qm fixture
 git -C "$checkout" rm --cached -q AGENTS.md
 expect_fail 'regular root AGENTS.md' bash "$gate" "$checkout"
 git -C "$checkout" add AGENTS.md
