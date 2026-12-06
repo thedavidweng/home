@@ -36,7 +36,7 @@ if prefix=$(git -C "$root" rev-parse --show-prefix 2>/dev/null) && [[ -z "$prefi
     fi
   fi
 else
-  (cd "$root" && find . \
+  (CDPATH='' cd -- "$root" && find . \
     \( -type d \( -name .git -o -name node_modules -o -name vendor -o -name dist -o -name build -o -name .venv -o -name .scratch \) -prune \) -o \
     \( -type f -o -type l \) -print0) > "$paths"
 fi
