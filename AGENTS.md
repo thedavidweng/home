@@ -27,6 +27,7 @@ Run agents from `home`. Sibling own repos live at `../<repo>`; third-party repos
 | Domain vocabulary (`GLOSSARY.md`) and ADRs (`docs/adr/`) | [docs/agents/domain.md](docs/agents/domain.md) |
 | Issue tracker (`gh`) and attachments | [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md) |
 | Issue triage label mapping | [docs/agents/triage-labels.md](docs/agents/triage-labels.md) |
+| Tailnet device discovery and secrets (`bws`) access | [docs/agents/environment.md](docs/agents/environment.md) |
 
 ## Skill Routing (Reference Only)
 
