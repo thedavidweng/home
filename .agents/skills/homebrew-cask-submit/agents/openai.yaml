@@ -1,0 +1,4 @@
+interface:
+  display_name: "Homebrew Cask Submit"
+  short_description: "Check a Homebrew cask and prepare its PR"
+  default_prompt: "Use $homebrew-cask-submit to add this app as a Homebrew cask and prepare the PR."

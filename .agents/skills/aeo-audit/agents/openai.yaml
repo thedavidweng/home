@@ -1,0 +1,4 @@
+interface:
+  display_name: "AEO Audit"
+  short_description: "Audit a website for AI-agent discoverability"
+  default_prompt: "Use $aeo-audit to audit this website for AI-agent discoverability."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Stale Docs Cleanup"
+  short_description: "Remove plan debris and stale docs from a repo"
+  default_prompt: "Use $stale-docs-cleanup to find and clean up stale docs in this repo."

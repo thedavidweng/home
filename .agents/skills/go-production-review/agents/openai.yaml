@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go Production Review"
+  short_description: "Audit a Go repo for production readiness"
+  default_prompt: "Use $go-production-review to audit this Go repository for production readiness."
