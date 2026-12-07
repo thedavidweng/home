@@ -52,6 +52,9 @@ cp -R "$HOME_DIR/templates/$STACK/." "$TARGET_DIR/"
 if [ "$STACK" = "go-cli" ]; then
   cp "$HOME_DIR/configs/.golangci.yml" "$TARGET_DIR/.golangci.yml"
   mv "$TARGET_DIR/cmd/__PROJECT__" "$TARGET_DIR/cmd/$NAME"
+  # Stored as go.mod.tmpl: the placeholder module path is not a valid go.mod,
+  # and GitHub's dependency graph fails to parse it in this repository.
+  mv "$TARGET_DIR/go.mod.tmpl" "$TARGET_DIR/go.mod"
   cat >> "$TARGET_DIR/.github/dependabot.yml" <<'EOF'
   - package-ecosystem: "gomod"
     directory: "/"

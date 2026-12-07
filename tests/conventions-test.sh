@@ -71,6 +71,10 @@ for stack in go-cli typescript; do
   proj="example-$stack"
   bash "$root/scripts/new-project.sh" "$stack" "$proj" "$tmp" > /dev/null
   test -f "$tmp/$proj/scripts/check-agent-entrypoint.sh"
+  if [ "$stack" = "go-cli" ]; then
+    test ! -e "$tmp/$proj/go.mod.tmpl"
+    grep -qx "module github.com/thedavidweng/$proj" "$tmp/$proj/go.mod"
+  fi
   bash "$tmp/$proj/scripts/check-conventions.sh" "$tmp/$proj"
   mkdir -p "$tmp/$proj/.cursor/rules"
   touch "$tmp/$proj/.cursor/rules/conflict.mdc"
