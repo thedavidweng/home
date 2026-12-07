@@ -4,8 +4,9 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 
 ## Clone and Path Convention
 
-- **Own repositories**: `../<repo>` (if absent: `git clone --depth 1 git@github.com:thedavidweng/<repo>.git ../<repo>`)
+- **Own repositories**: `../<repo>` (if absent: `git clone --depth 1 git@github.com/thedavidweng/<repo>.git ../<repo>`)
 - **Third-party repos and forks**: `../fork/<repo>` (`git clone --depth 1 <url> ../fork/<repo>`)
+- **No nested project repositories**: never clone or create project repositories inside `home/`; use `.scratch/` only for temporary non-repository artifacts and delete them when the task ends.
 - **Live discovery**: `gh repo list thedavidweng --source --no-archived`
 
 ## Engineering OS and Infrastructure

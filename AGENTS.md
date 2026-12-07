@@ -11,9 +11,9 @@ Canonical index for `home` and `thedavidweng` repositories. Load only the refere
 
 ## Multi-Repo Launchpad
 
-Run agents from `home`. Sibling own repos live at `../<repo>`; third-party repos and forks live at `../fork/<repo>`.
+Run agents from `home`. `home` is a launchpad, not a workspace for project repositories: never clone or create project repositories inside `home/`; use `.scratch/` only for temporary non-repository artifacts and delete them when the task ends. Sibling own repos live at `../<repo>`; third-party repos and forks live at `../fork/<repo>`.
 
-- If an own repo is missing locally: `git clone --depth 1 git@github.com:thedavidweng/<repo>.git ../<repo>`
+- If an own repo is missing locally: `git clone --depth 1 git@github.com/thedavidweng/<repo>.git ../<repo>`
 - Core OS pointers: `../.github` (shared workflows), `../skills` (agent skills), `../dotfiles` (private machine config), `../infra` (private servers), `../dnscontrol` (private DNS), `../memory-wiki` (private wiki), `../homebrew-tap` (packages).
 - Full active catalog (public + private) and sweeping multi-repo change rules: [docs/repos.md](docs/repos.md) and [docs/standards.md](docs/standards.md).
 

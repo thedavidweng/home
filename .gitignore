@@ -10,4 +10,3 @@ coverage.out
 dist/
 build/
 node_modules/
-workspace/
