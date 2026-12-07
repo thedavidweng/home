@@ -105,6 +105,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "cf-cli": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "computedHash": "b06da96c11553c2ff3a8c51d7eebc07afb334726ffae7ab3d92bf987b23ef596",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
     "ci-slim": {
       "commit": "57c81588c303801db2b36dfd0217b5d097cf3abc",
       "computedHash": "d9d78de4a940d29ffb5a8ca9874f6fffbff0f6cc7ad39d5f85e60c9be6f8625b",
