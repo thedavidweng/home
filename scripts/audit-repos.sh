@@ -57,6 +57,12 @@ WORKSPACE_ALLOWED_NON_GIT = {".DS_Store", ".agents", "fork", "forks"}
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)")
 SHA_RE = re.compile(r"@[0-9a-f]{40}$")
+MISE_PIN_RES = {
+    "hk": re.compile(r'^hk\s*=\s*"([^"]+)"', re.MULTILINE),
+    "jactionlint": re.compile(r'^"aqua:jdx/jactionlint"\s*=\s*"([^"]+)"', re.MULTILINE),
+    "zizmor": re.compile(r'^zizmor\s*=\s*"([^"]+)"', re.MULTILINE),
+}
+MISE_ACTION_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*jdx/mise-action@([0-9a-f]{40})", re.MULTILINE)
 
 def normalize_remote(url):
     url = url.strip()
@@ -81,6 +87,46 @@ def find_repos(root):
                 continue
         dirnames[:] = sorted(d for d in dirnames if d not in IGNORE_DIRS and not d.startswith("."))
     return sorted(repos, key=lambda p: os.path.basename(p).lower())
+
+def scan_tool_pins(path):
+    pins = {}
+    mise_path = os.path.join(path, "mise.toml")
+    if os.path.isfile(mise_path):
+        with open(mise_path, "r", encoding="utf-8", errors="ignore") as fh:
+            mise_text = fh.read()
+        for tool, pattern in MISE_PIN_RES.items():
+            match = pattern.search(mise_text)
+            if match:
+                pins[tool] = match.group(1)
+    wf_dir = os.path.join(path, ".github", "workflows")
+    if os.path.isdir(wf_dir):
+        for fname in sorted(os.listdir(wf_dir)):
+            if not (fname.endswith(".yml") or fname.endswith(".yaml")):
+                continue
+            with open(os.path.join(wf_dir, fname), "r", encoding="utf-8", errors="ignore") as fh:
+                match = MISE_ACTION_RE.search(fh.read())
+            if match:
+                pins["jdx/mise-action"] = match.group(1)
+                break
+    return pins
+
+def apply_pin_drift(results):
+    tool_values = {}
+    for result in results:
+        for tool, value in result.pop("_pins", {}).items():
+            tool_values.setdefault(tool, {})[result["repo"]] = value
+    for tool in ("hk", "jactionlint", "zizmor", "jdx/mise-action"):
+        values_by_repo = tool_values.get(tool, {})
+        counts = Counter(values_by_repo.values())
+        if len(counts) < 2:
+            continue
+        highest = max(counts.values())
+        canonical = sorted((value for value, count in counts.items() if count == highest), reverse=True)[0]
+        for result in results:
+            value = values_by_repo.get(result["repo"])
+            if value and value != canonical:
+                result["drifts"].append(f"pin-drift:{tool}({value}!={canonical})")
+                result["status"] = "DRIFT"
 
 def audit_repo(path):
     path = os.path.abspath(path)
@@ -192,6 +238,7 @@ def audit_repo(path):
         "repo": name,
         "status": "PASS" if not drifts else "DRIFT",
         "drifts": drifts,
+        "_pins": scan_tool_pins(path),
     }
 
 def audit_workspace(root, owner_override):
@@ -239,6 +286,7 @@ def audit_workspace(root, owner_override):
 
 if single_repo:
     results = [audit_repo(single_repo)]
+    apply_pin_drift(results)
     if json_mode:
         print(json.dumps(results, indent=2))
     else:
@@ -249,6 +297,7 @@ if single_repo:
     sys.exit(0)
 
 results = [audit_repo(p) for p in find_repos(workspace)]
+apply_pin_drift(results)
 ws_issues = audit_workspace(workspace, owner_arg)
 
 if json_mode:
