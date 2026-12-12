@@ -31,6 +31,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | `canvas-cli` | `../canvas-cli` | Public | Go / Cobra | Agent-friendly Canvas LMS CLI |
 | `jobs-cli` | `../jobs-cli` | Public | Go / Cobra | Agent-native job search and application CLI |
 | `qualtrics-cli` | `../qualtrics-cli` | Public | Go / Cobra | Qualtrics CLI and offline survey compiler |
+| `beli-cli` | `../beli-cli` | Public | Go / Cobra | Local, agent-friendly Beli CLI |
 | `zenodo-cli` | `../zenodo-cli` | Public | Go / Cobra | Zenodo CLI and InvenioRDM client |
 | `flickr-cli` | `../flickr-cli` | Public | Go / Cobra | Flickr management and backup CLI |
 | `monarchmoney-cli` | `../monarchmoney-cli` | Public | Go / Cobra | Monarch Money CLI |
