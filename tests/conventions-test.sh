@@ -50,7 +50,7 @@ git -C "$checkout" add AGENTS.md
 bash "$gate" "$checkout"
 git -C "$checkout" add CLAUDE.md
 expect_fail 'CLAUDE.md' bash "$gate" "$checkout"
-audit=$(bash "$root/scripts/audit-repos.sh" --json --repo "$checkout")
+audit=$("$root/scripts/audit-repos.sh" --json --repo "$checkout")
 grep -Fq 'forbidden:CLAUDE.md' <<< "$audit"
 git -C "$checkout" rm -q -f CLAUDE.md
 mkdir -p "$checkout/generated/runtime"
@@ -91,6 +91,6 @@ for item in a:3.1.0:2.7.1 b:3.1.0:2.7.1 c:3.0.0:2.6.0; do
   printf '"github:jdx/arbitre" = "%s"\n"aqua:jdx/jactionlint" = "%s"\n' "$arbitre_version" "$legacy_version" > "$pins/$name/mise.toml"
   git -C "$pins/$name" add AGENTS.md mise.toml
 done
-pins_audit=$(bash "$root/scripts/audit-repos.sh" --json "$pins")
+pins_audit=$("$root/scripts/audit-repos.sh" --json "$pins")
 grep -Fq 'pin-drift:arbitre(3.0.0!=3.1.0)' <<< "$pins_audit"
 grep -Fq 'pin-drift:jactionlint(2.6.0!=2.7.1)' <<< "$pins_audit"
