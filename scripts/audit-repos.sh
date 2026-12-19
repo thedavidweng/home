@@ -60,6 +60,7 @@ SHA_RE = re.compile(r"@[0-9a-f]{40}$")
 MISE_PIN_RES = {
     "hk": re.compile(r'^hk\s*=\s*"([^"]+)"', re.MULTILINE),
     "jactionlint": re.compile(r'^"aqua:jdx/jactionlint"\s*=\s*"([^"]+)"', re.MULTILINE),
+    "arbitre": re.compile(r'^"github:jdx/arbitre"\s*=\s*"([^"]+)"', re.MULTILINE),
     "zizmor": re.compile(r'^zizmor\s*=\s*"([^"]+)"', re.MULTILINE),
 }
 MISE_ACTION_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*jdx/mise-action@([0-9a-f]{40})", re.MULTILINE)
@@ -115,7 +116,7 @@ def apply_pin_drift(results):
     for result in results:
         for tool, value in result.pop("_pins", {}).items():
             tool_values.setdefault(tool, {})[result["repo"]] = value
-    for tool in ("hk", "jactionlint", "zizmor", "jdx/mise-action"):
+    for tool in ("hk", "jactionlint", "arbitre", "zizmor", "jdx/mise-action"):
         values_by_repo = tool_values.get(tool, {})
         counts = Counter(values_by_repo.values())
         if len(counts) < 2:
