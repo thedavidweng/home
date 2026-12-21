@@ -4,7 +4,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 
 ## Clone and Path Convention
 
-- **Own repositories**: `../<repo>` (if absent: `git clone --depth 1 git@github.com/thedavidweng/<repo>.git ../<repo>`)
+- **Own repositories**: `../<repo>` (if absent: `git clone --depth 1 git@github.com:thedavidweng/<repo>.git ../<repo>`)
 - **Third-party repos and forks**: `../fork/<repo>` (`git clone --depth 1 <url> ../fork/<repo>`)
 - **No nested project repositories**: never clone or create project repositories inside `home/`; use `.scratch/` only for temporary non-repository artifacts and delete them when the task ends.
 - **Live discovery**: `gh repo list thedavidweng --source --no-archived`
@@ -46,7 +46,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 
 | Repo | Path | Visibility | Stack | Purpose |
 | --- | --- | --- | --- | --- |
-| `openkara` | `../openkara` | Public | Rust / TypeScript | Desktop karaoke app with local AI stem separation |
+| `openkara` | `../openkara` | Public | Go / MyGo | Desktop karaoke app with local AI stem separation |
 | `openkara-sources` | `../openkara-sources` | Public | JavaScript | Signed OpenKara streaming source index |
 | `openkara-community-sources` | `../openkara-community-sources` | Public | JavaScript | Community streaming source plugins for OpenKara |
 | `openkara-models` | `../openkara-models` | Public | Python | ONNX model conversion pipeline for OpenKara |
@@ -70,6 +70,9 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | `fatal-drive` | `../fatal-drive` | Private | JS / WebGPU | Browser vehicle combat game |
 | `club-kitchen-app` | `../club-kitchen-app` | Private | TypeScript | Web application |
 | `leonida-radio` | `../leonida-radio` | Private | TypeScript | Web application |
+| `rollpick` | `../rollpick` | Public | Swift / AppKit | Native macOS photo culling |
+| `gingerbread-village` | `../gingerbread-village` | Public | TypeScript / Three.js | Interactive 3D gingerbread village |
+| `grasp-api` | `../grasp-api` | Public | Python / OpenAPI | Unofficial OpenAPI specification for Grasp Cloud ERP |
 | `redlined` | `../redlined` | Public | Python / JS | Document / diff tooling |
 | `biliarchiver-tgbot` | `../biliarchiver-tgbot` | Public | JavaScript | Bilibili archiver Telegram bot |
 | `human-rlhf` | `../human-rlhf` | Public | TypeScript | Human preference evaluation web app |
@@ -83,6 +86,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | `kaibench` | `../kaibench` | Public | C++ | Benchmark suite |
 | `kailocale` | `../kailocale` | Public | C++ | Native Switch 2 system language switcher |
 | `wiliwili-plus` | `../wiliwili-plus` | Public (fork) | C++ | Active Switch / cross-platform media player |
+| `orbiscast` | `../orbiscast` | Public | C | On-console PlayStation RTMP/HTTP broadcaster |
 | `ns2-drive-uploader` | `../ns2-drive-uploader` | Private | C / C++ | Switch 2 NRO uploader to Google Drive |
 | `ghostlock-z3q` | `../ghostlock-z3q` | Public | C | Research kit for Galaxy S20 Ultra (`z3q`) |
 
