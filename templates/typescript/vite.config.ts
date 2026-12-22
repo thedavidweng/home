@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+  build: {
+    lib: { entry: 'src/index.ts', formats: ['es'] },
+  },
   fmt: {
     ignorePatterns: ['.agents/**', 'dist/**', 'docs/**', '*.md', 'skills-lock.json', '.github/**'],
     semi: false,

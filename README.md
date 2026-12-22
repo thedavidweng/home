@@ -39,6 +39,12 @@ Run all local quality gates on `home`:
 mise run gate
 ```
 
+After changing `templates/` or `configs/`, generate a project from each template and run its gate:
+
+```sh
+mise run test-templates
+```
+
 ## Layout
 
 - [AGENTS.md](AGENTS.md): Canonical coding agent rules
