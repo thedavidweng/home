@@ -21,5 +21,8 @@ run = "bash scripts/check-conventions.sh --allow-starter ."
 [tasks.test]
 run = "bash tests/conventions-test.sh"
 
+[tasks.test-templates]
+run = ["bash tests/templates-test.sh go-cli", "bash tests/templates-test.sh typescript"]
+
 [tasks.gate]
 run = ["mise run lint-scripts ::: lint-workflows ::: conventions ::: test"]
