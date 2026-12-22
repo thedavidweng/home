@@ -27,7 +27,7 @@ Scaffold a new project in the parent workspace:
 ./scripts/new-project.sh typescript my-app
 ```
 
-Audit local repositories for convention drift:
+Audit local repositories for convention drift (tool versions are compared with the pins in `home`):
 
 ```sh
 ./scripts/audit-repos.sh ..
