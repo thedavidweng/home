@@ -59,7 +59,6 @@ USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)")
 SHA_RE = re.compile(r"@[0-9a-f]{40}$")
 MISE_PIN_RES = {
     "hk": re.compile(r'^hk\s*=\s*"([^"]+)"', re.MULTILINE),
-    "jactionlint": re.compile(r'^"aqua:jdx/jactionlint"\s*=\s*"([^"]+)"', re.MULTILINE),
     "arbitre": re.compile(r'^"github:jdx/arbitre"\s*=\s*"([^"]+)"', re.MULTILINE),
     "zizmor": re.compile(r'^zizmor\s*=\s*"([^"]+)"', re.MULTILINE),
 }
@@ -112,21 +111,11 @@ def scan_tool_pins(path):
     return pins
 
 def apply_pin_drift(results):
-    tool_values = {}
+    canonical = scan_tool_pins(os.path.join(script_dir, ".."))
     for result in results:
-        for tool, value in result.pop("_pins", {}).items():
-            tool_values.setdefault(tool, {})[result["repo"]] = value
-    for tool in ("hk", "jactionlint", "arbitre", "zizmor", "jdx/mise-action"):
-        values_by_repo = tool_values.get(tool, {})
-        counts = Counter(values_by_repo.values())
-        if len(counts) < 2:
-            continue
-        highest = max(counts.values())
-        canonical = sorted((value for value, count in counts.items() if count == highest), reverse=True)[0]
-        for result in results:
-            value = values_by_repo.get(result["repo"])
-            if value and value != canonical:
-                result["drifts"].append(f"pin-drift:{tool}({value}!={canonical})")
+        for tool, value in result.pop("_pins").items():
+            if value != canonical[tool]:
+                result["drifts"].append(f"pin-drift:{tool}({value}!={canonical[tool]})")
                 result["status"] = "DRIFT"
 
 def audit_repo(path):
@@ -163,8 +152,11 @@ def audit_repo(path):
         drifts.append("missing:mise.toml")
     else:
         with open(mise_path, "r", encoding="utf-8", errors="ignore") as fh:
-            if "[tasks.gate]" not in fh.read():
-                drifts.append("missing:tasks.gate")
+            mise_text = fh.read()
+        if "[tasks.gate]" not in mise_text:
+            drifts.append("missing:tasks.gate")
+        if "jdx/jactionlint" in mise_text:
+            drifts.append("legacy:jactionlint")
 
     if not os.path.isfile(os.path.join(path, "hk.pkl")):
         drifts.append("missing:hk.pkl")

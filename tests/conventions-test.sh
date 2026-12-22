@@ -83,14 +83,17 @@ for stack in go-cli typescript; do
 done
 
 pins="$tmp/pins"
-for item in a:3.1.0:2.7.1 b:3.1.0:2.7.1 c:3.0.0:2.6.0; do
-  IFS=: read -r name arbitre_version legacy_version <<< "$item"
+arbitre_pin=$(sed -n 's/^"github:jdx\/arbitre" = "\(.*\)"$/\1/p' "$root/mise.toml")
+for item in "current:github:jdx/arbitre:$arbitre_pin" old-a:github:jdx/arbitre:0.0.1 old-b:github:jdx/arbitre:0.0.1 legacy:aqua:jdx/jactionlint:2.7.1; do
+  name=${item%%:*}
+  tool=${item#*:}
   mkdir -p "$pins/$name"
   git init -q "$pins/$name"
   touch "$pins/$name/AGENTS.md"
-  printf '"github:jdx/arbitre" = "%s"\n"aqua:jdx/jactionlint" = "%s"\n' "$arbitre_version" "$legacy_version" > "$pins/$name/mise.toml"
+  printf '"%s" = "%s"\n' "${tool%:*}" "${item##*:}" > "$pins/$name/mise.toml"
   git -C "$pins/$name" add AGENTS.md mise.toml
 done
 pins_audit=$("$root/scripts/audit-repos.sh" --json "$pins")
-grep -Fq 'pin-drift:arbitre(3.0.0!=3.1.0)' <<< "$pins_audit"
-grep -Fq 'pin-drift:jactionlint(2.6.0!=2.7.1)' <<< "$pins_audit"
+test "$(grep -Fc "pin-drift:arbitre(0.0.1!=$arbitre_pin)" <<< "$pins_audit")" = 2
+test "$(grep -Fc 'pin-drift:' <<< "$pins_audit")" = 2
+test "$(grep -Fc 'legacy:jactionlint' <<< "$pins_audit")" = 1
