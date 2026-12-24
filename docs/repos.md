@@ -47,8 +47,8 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | Repo | Path | Visibility | Stack | Purpose |
 | --- | --- | --- | --- | --- |
 | `openkara` | `../openkara` | Public | Go / MyGo | Desktop karaoke app with local AI stem separation |
-| `openkara-sources` | `../openkara-sources` | Public | JavaScript | Signed OpenKara streaming source index |
-| `openkara-community-sources` | `../openkara-community-sources` | Public | JavaScript | Community streaming source plugins for OpenKara |
+| `openkara-sources` | `../openkara-sources` | Public | JavaScript | Official OpenKara streaming sources and the kit they are written with |
+| `openkara-source-template` | `../openkara-source-template` | Public | JavaScript | Template for writing an OpenKara streaming source |
 | `openkara-models` | `../openkara-models` | Public | Python | ONNX model conversion pipeline for OpenKara |
 | `openloop` | `../openloop` | Public | Swift / TS | Local ACE-Step music generation desktop app |
 | `anmote` | `../anmote` | Private | Rust | Remote control and desktop companion app |
