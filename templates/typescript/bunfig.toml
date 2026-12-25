@@ -1,0 +1,16 @@
+[install]
+# Give npm a week to catch malicious releases.
+minimumReleaseAge = 604800
+
+[lint]
+typeAware = true
+typeCheck = true
+maxWarnings = 0
+
+[fmt]
+ignorePatterns = ["*.md", ".github/"]
+printWidth = 100
+semi = false
+singleQuote = true
+sortImports = true
+sortPackageJson = true

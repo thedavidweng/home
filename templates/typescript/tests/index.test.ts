@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+
 import { greet } from '../src/index'
 
 describe('greet', () => {

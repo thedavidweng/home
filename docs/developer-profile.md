@@ -7,7 +7,7 @@ Design-driven, agent-first, standards-oriented, minimalist software engineering.
 | Domain | Primary Stack | Notes |
 | --- | --- | --- |
 | CLI and API tools | Go + Cobra | Single binary, `--json` / `--read-only` / `--dry-run` / `--confirm`, Homebrew |
-| Web, SaaS, Frontend | TypeScript + Bun + Vite+ (`vp`) | Type-aware lint/format; keep required Node compatibility |
+| Web, SaaS, Frontend | TypeScript + Bun (`bun lint`, `bun fmt`, `bun check`, `bun test`) + Vite | Type-aware lint; Vitest only where tests need Vite transforms; keep required Node compatibility |
 | Apple native apps | Swift + SwiftUI + Apple frameworks | Minimize third-party packages |
 | Automation and data | Python + `uv` | Reproducible scripts, no manual virtualenv |
 | Systems and hardware | Rust or C/C++ | Respect target SDK/ABI and binary/compile budgets |
