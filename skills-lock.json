@@ -133,6 +133,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "colab-operator": {
+      "commit": "8ba63ff1702dc15a7ac47bf68d187ca826f1d9b7",
+      "computedHash": "8c5b0142d9625d68804fe260360271a2ce09f01e6e81afb10d4605a230463992",
+      "skillPath": "skills/colab-operator/SKILL.md",
+      "source": "googlecolab/google-colab-cli",
+      "sourceType": "github"
+    },
     "david-weng-writing-style": {
       "commit": "57c81588c303801db2b36dfd0217b5d097cf3abc",
       "computedHash": "c08609f66567f00336f33fc63a6ba0d6f93ebdac79e6097f790e1456ac556017",
