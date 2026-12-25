@@ -189,7 +189,7 @@ def audit_repo(path):
                     m = USES_RE.match(line)
                     if m:
                         ref = m.group(1).strip("'\"")
-                        if ref.startswith("./") or ref.startswith("docker://"):
+                        if ref.startswith(("./", "$/", "docker://")):
                             continue
                         if not SHA_RE.search(ref):
                             unpinned = True

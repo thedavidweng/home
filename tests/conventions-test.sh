@@ -97,3 +97,11 @@ pins_audit=$("$root/scripts/audit-repos.sh" --json "$pins")
 test "$(grep -Fc "pin-drift:arbitre(0.0.1!=$arbitre_pin)" <<< "$pins_audit")" = 2
 test "$(grep -Fc 'pin-drift:' <<< "$pins_audit")" = 2
 test "$(grep -Fc 'legacy:jactionlint' <<< "$pins_audit")" = 1
+
+mkdir -p "$checkout/.github/workflows"
+printf 'jobs:\n  a:\n    uses: $/.github/workflows/b.yml\n' > "$checkout/.github/workflows/a.yml"
+audit=$("$root/scripts/audit-repos.sh" --json --repo "$checkout")
+if grep -Fq 'unpinned:workflow-actions' <<< "$audit"; then exit 1; fi
+printf 'jobs:\n  a:\n    uses: owner/repo@v1\n' > "$checkout/.github/workflows/a.yml"
+audit=$("$root/scripts/audit-repos.sh" --json --repo "$checkout")
+grep -Fq 'unpinned:workflow-actions' <<< "$audit"
