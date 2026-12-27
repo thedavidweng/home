@@ -30,3 +30,11 @@ Run cross-repo migrations and audits from `home`:
 4. Pass each target repo's own `mise run gate` and open one Conventional-Commit PR per repo.
 5. After merge: delete local/remote branches, remove worktrees, and fast-forward `main`.
 6. Return to `home` and re-run `./scripts/audit-repos.sh ..` to confirm drift decreased.
+
+## 4. Apple Simulators
+
+- Use `simslim` (`brew install mobai-app/tap/simslim`) to slim iOS, tvOS, watchOS, and visionOS Simulators; persistent overrides (including `--no-boot`) require iOS/tvOS 18.5+, watchOS 11.5+, or visionOS 2.5+.
+- For interactive iOS 18.5+ development and agent exploration, use `simslim auto <udid>` to start slimmed services on demand and stop them when idle, then run `simslim auto report <udid>` to discover actual service dependencies; on tvOS, watchOS, and visionOS (where `auto` is unavailable), apply a committed JSON profile with `simslim on <udid> --profile <file>`.
+- For deterministic serial test scripts and CI, commit a project-level JSON profile instead of `auto`: run `simslim on <udid> --profile <file>` (or, on a shutdown persistent simulator, `simslim on <udid> --no-boot --profile <file>` followed by an explicit boot), then guard the booted simulator with `simslim verify` and `simslim doctor --requires ...`.
+- Xcode parallel-testing clones (`xcrun simctl clone`) start stock without inherited overrides, so verifying the source simulator covers serial runs only; for parallel runs, use `simslim watch --profile <file>` covering the testing device set.
+- Re-apply profiles after simulator erase, recreate, or runtime upgrades (slim state is per-simulator and resets to stock), and do not enable the global `simslim watch` service without a shared profile when any workflow expects stock state.
