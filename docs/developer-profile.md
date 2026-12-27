@@ -25,6 +25,13 @@ Route dynamically by domain and source; never hardcode static skill rosters.
 | Maintenance, CI slimming, release ops | `thedavidweng/skills` | `npx skills add thedavidweng/skills -a codex` |
 | *(Extensible)* Future domains | Add domain -> source row | Keep routing reference-only |
 
+Discover installed skills dynamically at runtime; never copy upstream skill prose into repo docs.
+
+- **Engineering, architecture, specs, testing, review**: `mattpocock/skills`
+- **Design, UI polish, micro-interactions, motion, gestures**: `emilkowalski/skills`
+- **Maintenance, CI slimming, personal workflows**: `thedavidweng/skills`
+- **Project-level install**: `npx skills add <owner/repo> -a codex`, plus gitignored symlink `.claude/skills -> ../.agents/skills`.
+
 ## Anti-Patterns
 
 | Anti-Pattern | Failure Mode | Required Rule |

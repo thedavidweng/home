@@ -1,6 +1,12 @@
 # Engineering Standards
 
-Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidweng` repositories. Always-on git, CLI, testing, and workspace defaults live in [AGENTS.md](../AGENTS.md). Drifting repos are migrated, not grandfathered.
+Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidweng` repositories. Drifting repos are migrated, not grandfathered.
+
+## Git, CLI, and Workspace Defaults
+
+- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
+- **CLI & PRs**: attach UI PR/issue screenshots natively (`gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`); use `cf` CLI for Cloudflare (not `wrangler`) and `dnscontrol` GitOps for DNS.
+- **Code, Docs & Hygiene**: code is source of truth; track future work in GitHub Issues (no permanent plan files); test real behavior without padding coverage. Keep one root `AGENTS.md` (no `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`), and keep `..` free of stray files (use `.scratch/` or `/tmp/`).
 
 ## 1. Layout and Naming
 

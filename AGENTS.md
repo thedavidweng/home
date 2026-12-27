@@ -4,11 +4,8 @@ Canonical index for `home` and `thedavidweng` repositories. Load only the refere
 
 ## Always-On Invariants
 
-- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
 - **Gate**: run `mise run gate` before every push (`hk.pkl` enforces this on `pre-push`).
 - **Deployment, hardware & ops**: for any task involving deployment, hardware, or operations, consult `../infra` and its `AGENTS.md` first; do not reinvent or bypass its stacks, playbooks, or runbooks from `home` or another repo.
-- **CLI & PRs**: attach UI PR/issue screenshots natively (`gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`); use `cf` CLI for Cloudflare (not `wrangler`) and `dnscontrol` GitOps for DNS.
-- **Code, Docs & Hygiene**: code is source of truth; track future work in GitHub Issues (no permanent plan files); test real behavior without padding coverage. Keep one root `AGENTS.md` (no `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`), and keep `..` free of stray files (use `.scratch/` or `/tmp/`).
 - **UI copy**: toasts, hints, labels, and dialogs say what happened and what to do next, nothing more. Do not explain or justify the design behind a behavior ("so the singer isn't cut off"); that reasoning belongs in code comments, commits, or ADRs. Example: `"ALL THE LOVE" added to Up Next. To switch now, right-click and choose Play Now.`
 - **Public record**: every Public repo in [docs/repos.md](docs/repos.md), `home` included, is a public record. Its code, commits, PRs, issues, comments, docs, fixtures, and logs carry only generic, tool-level content with relative paths and placeholders. Personal context (machine and host names, absolute or home-directory paths, local usernames, emails, IPs, account or node IDs, personal data such as library contents and sizes, personal plans and decisions) goes to private `../infra` issues; secrets go only to `bws` ([environment](docs/agents/environment.md)). The public GitHub handle `thedavidweng` is fine. Scrub before writing anything public.
 
@@ -32,12 +29,3 @@ Run agents from `home`. `home` is a launchpad, not a workspace for project repos
 | Issue tracker (`gh`) and attachments | [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md) |
 | Issue triage label mapping | [docs/agents/triage-labels.md](docs/agents/triage-labels.md) |
 | Tailnet device discovery and secrets (`bws`) access | [docs/agents/environment.md](docs/agents/environment.md) |
-
-## Skill Routing (Reference Only)
-
-Discover installed skills dynamically at runtime; never copy upstream skill prose into repo docs.
-
-- **Engineering, architecture, specs, testing, review**: `mattpocock/skills`
-- **Design, UI polish, micro-interactions, motion, gestures**: `emilkowalski/skills`
-- **Maintenance, CI slimming, personal workflows**: `thedavidweng/skills`
-- **Project-level install**: `npx skills add <owner/repo> -a codex`, plus gitignored symlink `.claude/skills -> ../.agents/skills`.
