@@ -4,7 +4,7 @@ Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidw
 
 ## Git, CLI, and Workspace Defaults
 
-- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
+- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. Check that a bot review comment is true before fixing it, and resolve every comment before merging. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
 - **CLI & PRs**: attach UI PR/issue screenshots natively (`gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`); use `cf` CLI for Cloudflare (not `wrangler`) and `dnscontrol` GitOps for DNS.
 - **Code, Docs & Hygiene**: code is source of truth; track future work in GitHub Issues (no permanent plan files); test real behavior without padding coverage. Keep a root `AGENTS.md`; path-specific rules go in a nested `AGENTS.md` that the root file points to (no `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`), and keep `..` free of stray files (use `.scratch/` or `/tmp/`).
 
@@ -24,6 +24,7 @@ Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidw
 - Keep non-test comments under 5% of non-blank lines (excluding `//go:`, `//nolint`, `#!`); explain *why*, never *what*.
 - Reuse `thedavidweng/.github` workflows; pin every `uses:` to a 40-char commit SHA (`# vX.Y.Z`).
 - Set top-level `permissions: {}` (or read-only), `persist-credentials: false`, `timeout-minutes`, and `concurrency`.
+- Give CI the narrowest token that works, scoped to one repo and one purpose; list the exact permissions when asking for one. Use an account-wide token only for one-off setup, never in CI. Remove tokens and workflows that a migration leaves unused.
 - Pass `arbitre --profile default` and `zizmor`; configure weekly Dependabot with `cooldown: default-days: 7` and grouped `github-actions` minor/patch updates.
 - Install project-level skills by reference (`npx skills add <pkg> -a codex` into `.agents/skills/` + gitignored `.claude/skills -> ../.agents/skills`); never copy upstream skill prose into repo docs.
 
