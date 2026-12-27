@@ -127,8 +127,6 @@ def audit_repo(path):
         drifts.append("naming:not-kebab-case")
 
     checker = ["bash", os.path.join(script_dir, "check-agent-entrypoint.sh")]
-    if os.path.realpath(path) == os.path.realpath(os.path.join(script_dir, "..")):
-        checker.append("--allow-starter")
     result = subprocess.run([*checker, path], capture_output=True, text=True)
     if result.returncode:
         details = result.stderr.splitlines() or ["could not run entrypoint checker"]

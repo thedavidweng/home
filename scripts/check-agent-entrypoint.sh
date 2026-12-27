@@ -1,13 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-allow_starter=0
-if [[ ${1:-} == --allow-starter ]]; then
-  allow_starter=1
-  shift
-fi
 if [[ $# != 1 ]]; then
-  echo "usage: $0 [--allow-starter] <root>" >&2
+  echo "usage: $0 <root>" >&2
   exit 2
 fi
 root=$1
@@ -44,18 +39,13 @@ fi
 while IFS= read -r -d '' path; do
   path=${path#./}
   case "$path" in
-    AGENTS.md) continue ;;
-    templates/common/AGENTS.md)
-      [[ "$allow_starter" == 1 ]] && continue ;;
-  esac
-  case "$path" in
     .cursor/rules|.cursor/rules/*|*/.cursor/rules|*/.cursor/rules/*|.clinerules/*|*/.clinerules/*)
       printf 'FAIL: competing agent rules: %s\n' "$path" >&2
       failed=1
       continue ;;
   esac
   case "${path##*/}" in
-    AGENTS.md|AGENTS.override.md|CLAUDE.md|GEMINI.md|.cursorrules|.windsurfrules|.clinerules)
+    AGENTS.override.md|CLAUDE.md|GEMINI.md|.cursorrules|.windsurfrules|.clinerules)
       printf 'FAIL: competing agent instructions: %s\n' "$path" >&2
       failed=1 ;;
   esac

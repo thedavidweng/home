@@ -16,10 +16,10 @@ zizmor --no-online-audits .github/workflows templates/common/.github/workflows t
 """
 
 [tasks.conventions]
-run = "bash scripts/check-conventions.sh --allow-starter ."
+run = ["bash scripts/check-conventions.sh .", "python3 scripts/check-context-budget.py ."]
 
 [tasks.test]
-run = "bash tests/conventions-test.sh"
+run = ["bash tests/conventions-test.sh", "bash tests/context-budget-test.sh"]
 
 [tasks.test-templates]
 run = ["bash tests/templates-test.sh go-cli", "bash tests/templates-test.sh typescript"]

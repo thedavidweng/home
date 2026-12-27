@@ -2,18 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(CDPATH='' cd -- "$(dirname "$0")" && pwd)"
-allow_starter=()
-if [[ ${1:-} == --allow-starter ]]; then
-  allow_starter=(--allow-starter)
-  shift
-fi
 if [[ $# -gt 1 ]]; then
-  echo "usage: $0 [--allow-starter] [root]" >&2
+  echo "usage: $0 [root]" >&2
   exit 2
 fi
 ROOT="${1:-.}"
 ERRORS=0
-if ! bash "$SCRIPT_DIR/check-agent-entrypoint.sh" ${allow_starter[@]+"${allow_starter[@]}"} "$ROOT"; then
+if ! bash "$SCRIPT_DIR/check-agent-entrypoint.sh" "$ROOT"; then
   ERRORS=$((ERRORS + 1))
 fi
 
