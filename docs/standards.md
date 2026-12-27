@@ -1,10 +1,17 @@
 # Engineering Standards
 
-Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidweng` repositories. Always-on git, CLI, testing, and workspace defaults live in [AGENTS.md](../AGENTS.md). Drifting repos are migrated, not grandfathered.
+Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidweng` repositories. Drifting repos are migrated, not grandfathered.
+
+## Git, CLI, and Workspace Defaults
+
+- **Git**: sync before work (`git pull --ff-only`); shallow-clone (`git clone --depth 1`); commit and push completed work incrementally in small Conventional-Commit slices without waiting to be asked. Never add agent co-author trailers or agent names to commits or branches. After PR merge, delete local/remote branches, remove temporary worktrees, and fast-forward `main`.
+- **CLI & PRs**: attach UI PR/issue screenshots natively (`gh pr create --attach '<file>#<alt>'` / `gh pr comment <n> --attach` / `gh issue create --attach`); use `cf` CLI for Cloudflare (not `wrangler`) and `dnscontrol` GitOps for DNS.
+- **Code, Docs & Hygiene**: code is source of truth; track future work in GitHub Issues (no permanent plan files); test real behavior without padding coverage. Keep a root `AGENTS.md`; path-specific rules go in a nested `AGENTS.md` that the root file points to (no `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.clinerules`), and keep `..` free of stray files (use `.scratch/` or `/tmp/`).
 
 ## 1. Layout and Naming
 
 - Agent entrypoint drift is checked by [the convention gate](../scripts/check-agent-entrypoint.sh).
+- Always-loaded agent context only shrinks: `mise run gate` enforces the byte limits in each repo (`context-budget.txt` in `home`). Lower a limit after trimming; never raise it.
 - Domain vocabulary in root `GLOSSARY.md` (or `GLOSSARY-MAP.md`), ADRs in `docs/adr/NNNN-slug.md`, agent adapters in `docs/agents/`.
 - Gitignore `.scratch/` for spikes and temporary research.
 - Use ecosystem-native source layouts (`cmd/`+`internal/`, `src/`+`tests/`, `Sources/`+`Tests/`).

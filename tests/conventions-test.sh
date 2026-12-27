@@ -23,12 +23,11 @@ ln -s missing "$exported/AGENTS.md"
 expect_fail 'regular root AGENTS.md' bash "$gate" "$exported"
 rm "$exported/AGENTS.md"
 touch "$exported/AGENTS.md" "$exported/templates/common/AGENTS.md" "$exported/vendor/foo/CLAUDE.md"
-bash "$gate" --allow-starter "$exported"
-expect_fail 'templates/common/AGENTS.md' bash "$gate" "$exported"
+bash "$gate" "$exported"
 mkdir -p "$exported/docs examples/.cursor/rules/deep" "$exported/docs examples/nested/.clinerules"
-for file in 'AGENTS.md' 'CLAUDE.md' 'GEMINI.md' 'AGENTS.override.md' '.cursorrules' '.windsurfrules' '.clinerules' '.cursor/rules/deep/policy.mdc' 'nested/.clinerules/style.md'; do
+for file in 'CLAUDE.md' 'GEMINI.md' 'AGENTS.override.md' '.cursorrules' '.windsurfrules' '.clinerules' '.cursor/rules/deep/policy.mdc' 'nested/.clinerules/style.md'; do
   touch "$exported/docs examples/$file"
-  expect_fail "$file" bash "$gate" --allow-starter "$exported"
+  expect_fail "$file" bash "$gate" "$exported"
   rm "$exported/docs examples/$file"
 done
 
@@ -57,7 +56,7 @@ mkdir -p "$checkout/generated/runtime"
 touch "$checkout/generated/runtime/AGENTS.md"
 bash "$gate" "$checkout"
 git -C "$checkout" add generated/runtime/AGENTS.md
-expect_fail 'generated/runtime/AGENTS.md' bash "$gate" "$checkout"
+bash "$gate" "$checkout"
 git -C "$checkout" rm -q -f generated/runtime/AGENTS.md
 mkdir -p "$checkout/src"
 printf '// unnecessary comment\nexport {};\n' > "$checkout/src/lib.ts"

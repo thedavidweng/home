@@ -21,13 +21,6 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "animation-vocabulary": {
-      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
-      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110",
-      "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
     "apple-design": {
       "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da",
@@ -35,66 +28,10 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "asc-build-lifecycle": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "a7dbc8b5c5c751adad74e8a1b05bbe2739e37ffac9dda1ddfc40f451488f1d01",
-      "skillPath": "skills/asc-build-lifecycle/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
     "asc-cli-usage": {
       "commit": "13194595ab6e438f3d2695101d654510c527731d",
       "computedHash": "2259ea7526cb3feddded60fc6da183ef9c81a4d28c050bd5147c27cfc3e0c783",
       "skillPath": "skills/asc-cli-usage/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-notarization": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "0ad1a1ecb46df0ca7d721529b8bde7136e062a48fe9a4181408965e75a81877e",
-      "skillPath": "skills/asc-notarization/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-release-flow": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "e5e2208e58f9a508b959f3a8978bf4a14c40d1d3444cdc9c414a5c933caa30f9",
-      "skillPath": "skills/asc-release-flow/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-signing-setup": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "63fa5d80ff00cbd54c9827a9a1576be57ba449708cb695d425d8e3cec15c4930",
-      "skillPath": "skills/asc-signing-setup/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-testflight-orchestration": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "0af47f5cffae181d183a1559fe6e4fac3a3149d2d75f1f68cc31e2fc6161866c",
-      "skillPath": "skills/asc-testflight-orchestration/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-whats-new-writer": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "3f7fa46f78a0de07332c2b807f324b7cdf1c53c06f0413e80a5831d72b7d0e30",
-      "skillPath": "skills/asc-whats-new-writer/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-workflow": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "e0f1e0b7accb1c5363e747a7fc53642652417a64e9aad06c87b69cebbcdf262d",
-      "skillPath": "skills/asc-workflow/SKILL.md",
-      "source": "rorkai/app-store-connect-cli-skills",
-      "sourceType": "github"
-    },
-    "asc-xcode-build": {
-      "commit": "13194595ab6e438f3d2695101d654510c527731d",
-      "computedHash": "1b858d927f993389f016be75e701f6531388cc75e986c6d94ad76d14a6cfdf3f",
-      "skillPath": "skills/asc-xcode-build/SKILL.md",
       "source": "rorkai/app-store-connect-cli-skills",
       "sourceType": "github"
     },
@@ -168,13 +105,6 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
-    "github-actions-parallelize": {
-      "commit": "9ff41d6cdf8fcccc186c29f675c52a1ed8d9723f",
-      "computedHash": "0ceabd8230d6771f55b29ac147ae31c7937bff142850b2677fac0f19ab5d76d3",
-      "skillPath": "github-actions-parallelize/SKILL.md",
-      "source": "stablyai/skills",
-      "sourceType": "github"
-    },
     "go-production-review": {
       "commit": "57c81588c303801db2b36dfd0217b5d097cf3abc",
       "computedHash": "9c2e3327b3939f2d2379f0a50f9d085a90cf70e41679e514f7e765be81ffd631",
@@ -238,13 +168,6 @@
       "source": "thedavidweng/skills",
       "sourceType": "github"
     },
-    "migrate-to-shoehorn": {
-      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-      "computedHash": "a63549df6d5b5c6595029f8c504ccf31a12f01312f03db70da4b45cb10ba5ca8",
-      "skillPath": "skills/misc/migrate-to-shoehorn/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "mobile-native": {
       "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e",
@@ -301,25 +224,11 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "setup-pre-commit": {
-      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
-      "computedHash": "98523a8db5977c41a095834df8697123bb845ff6ddbb9500733b161f11441a37",
-      "skillPath": "skills/misc/setup-pre-commit/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
     "setup-ts-deep-modules": {
       "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
       "computedHash": "8a3136caaea8fa439521917a624496769eba40cf8c59f62b4113a0dc916288a3",
       "skillPath": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
       "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "skill-repo-maintenance": {
-      "commit": "57c81588c303801db2b36dfd0217b5d097cf3abc",
-      "computedHash": "5a993825b9cca365b3e1fe91fc39d1905344d1e0be15e1a926d82c50629c6e3d",
-      "skillPath": "maintenance/skill-repo-maintenance/SKILL.md",
-      "source": "thedavidweng/skills",
       "sourceType": "github"
     },
     "stale-docs-cleanup": {
@@ -362,13 +271,6 @@
       "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
       "skillPath": "skills/engineering/triage/SKILL.md",
       "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "vocabulary": {
-      "commit": "b2d53205a03a6538c394b22f28ea175fdbfb97e3",
-      "computedHash": "de2b0ea35ffdbc0d2c1ac3301218c5063fd84dfe3ec86db23402ed4a1ba9fb88",
-      "skillPath": "skills/vocabulary/SKILL.md",
-      "source": "index-how/vocabulary",
       "sourceType": "github"
     },
     "wayfinder": {
