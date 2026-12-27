@@ -30,3 +30,11 @@ Run cross-repo migrations and audits from `home`:
 4. Pass each target repo's own `mise run gate` and open one Conventional-Commit PR per repo.
 5. After merge: delete local/remote branches, remove worktrees, and fast-forward `main`.
 6. Return to `home` and re-run `./scripts/audit-repos.sh ..` to confirm drift decreased.
+
+## 4. Apple Simulators
+
+- Use `simslim` (`brew install mobai-app/tap/simslim`) to slim iOS, tvOS, watchOS, and visionOS Simulators; slimming persists on iOS/tvOS 18.5+, watchOS 11.5+, and visionOS 2.5+.
+- For interactive development and agent exploration, use `simslim auto <udid>` to start slimmed services on demand and stop them when idle; run `simslim auto report <udid>` to discover actual service dependencies.
+- For deterministic test scripts and CI, commit a project-level JSON profile and apply it with `simslim on <udid> --no-boot --profile <file>` instead of `auto`; guard runs with `simslim verify` and `simslim doctor --requires ...`.
+- Re-apply profiles after simulator erase, recreate, or runtime upgrades; slim state is per-simulator and resets to stock.
+- Do not enable the global `simslim watch` service without a shared profile when any workflow expects stock simulator state.
