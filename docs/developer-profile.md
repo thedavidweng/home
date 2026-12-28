@@ -13,6 +13,7 @@ Design-driven, agent-first, standards-oriented, minimalist software engineering.
 | Systems and hardware | Rust or C/C++ | Respect target SDK/ABI and binary/compile budgets |
 | Cloudflare | `cf` CLI + `dnscontrol` | `cf` over `wrangler`; DNS via `dnscontrol` GitOps |
 | Toolchain and hooks | `mise` + `hk` | Global `mise` + per-repo `mise.toml` and `hk.pkl` |
+| Local containers (macOS) | OrbStack + Docker CLI | Default macOS container runtime (`orb`/`orbctl` CLI, dynamic RAM reclamation, Rosetta 2 `amd64`); do not run Colima alongside |
 
 ## Living Skill Routing
 
@@ -37,7 +38,7 @@ Discover installed skills dynamically at runtime; never copy upstream skill pros
 | Anti-Pattern | Failure Mode | Required Rule |
 | --- | --- | --- |
 | Reinventing the wheel | Custom code where mature upstream exists | Check official SDK and upstream first |
-| Toolchain duplication | Mixing `bun` + `pnpm`, or `lefthook` + `hk` | One authoritative tool per concern |
+| Toolchain duplication | Mixing `bun` + `pnpm`, `lefthook` + `hk`, or OrbStack + Colima | One authoritative tool per concern |
 | AI slop | Defensive fallbacks, dead code, empty wrappers | Delete dead paths; validate at boundaries |
 | Defensive testing | Mirroring constants or testing getters | Test real contracts and critical flows |
 | Documentation bloat | Accumulating stale plans and copied rules | Single source of truth; progressive disclosure |
