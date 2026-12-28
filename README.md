@@ -51,6 +51,7 @@ mise run test-templates
 - [CONTRIBUTING.md](CONTRIBUTING.md): Branch, PR, release, and naming workflow
 - [GLOSSARY.md](GLOSSARY.md): Domain vocabulary
 - [docs/standards.md](docs/standards.md): Full engineering contract
+- [docs/design.md](docs/design.md): Interface design standards
 - [docs/repos.md](docs/repos.md): Active repository catalog (public and private)
 - [docs/developer-profile.md](docs/developer-profile.md): Developer profile and anti-patterns
 - [docs/adr/](docs/adr/): Architecture Decision Records
