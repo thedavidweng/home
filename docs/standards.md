@@ -46,3 +46,17 @@ Run cross-repo migrations and audits from `home`:
 - For deterministic serial test scripts and CI, commit a project-level JSON profile instead of `auto`: run `simslim on <udid> --profile <file>` (or, on a shutdown persistent simulator, `simslim on <udid> --no-boot --profile <file>` followed by an explicit boot), then guard the booted simulator with `simslim verify` and `simslim doctor --requires ...`.
 - Xcode parallel-testing clones (`xcrun simctl clone`) start stock without inherited overrides, so verifying the source simulator covers serial runs only; for parallel runs, use `simslim watch --profile <file>` covering the testing device set.
 - Re-apply profiles after simulator erase, recreate, or runtime upgrades (slim state is per-simulator and resets to stock), and do not enable the global `simslim watch` service without a shared profile when any workflow expects stock state.
+
+## 5. Xcode Worktree Builds and Compilation Caching
+
+- **Per-worktree DerivedData**: pass `-derivedDataPath` inside a gitignored directory within the current worktree (for example, `$WORKTREE_ROOT/.build/xcode` or `$WORKTREE_ROOT/<subdir>/build/DerivedData`) so parallel worktrees never collide on build databases, indexes, or products. Keep Debug and Release DerivedData separate when a repo builds both.
+- **Global shared CAS cache**: a custom `-derivedDataPath` moves `COMPILATION_CACHE_CAS_PATH` inside that worktree by default. Pin compilation caching to one shared machine-wide CAS store outside `DerivedData`:
+  - `COMPILATION_CACHE_ENABLE_CACHING=YES`
+  - `COMPILATION_CACHE_CAS_PATH="${COMPILATION_CACHE_CAS_PATH:-$HOME/Library/Caches/Xcode/CompilationCache.noindex}"` (in `project.yml`/`.xcconfig`: `$(HOME)/Library/Caches/Xcode/CompilationCache.noindex`)
+- **Prefix mapping (including worktree root)**: enable all four Xcode prefix-mapping toggles and map the canonical worktree root (plus `-derivedDataPath` if placed outside the worktree) so SwiftPM checkouts, generated module maps, and monorepo subprojects produce identical cache keys across worktrees:
+  - `SWIFT_ENABLE_PREFIX_MAPPING=YES` and `SWIFT_ENABLE_PROJECT_PREFIX_MAPPING=YES`
+  - `CLANG_ENABLE_PREFIX_MAPPING=YES` and `CLANG_ENABLE_PROJECT_PREFIX_MAPPING=YES`
+  - `SWIFT_OTHER_PREFIX_MAPPINGS="$WORKTREE_ROOT=/^worktree"` and `CLANG_OTHER_PREFIX_MAPPINGS="$WORKTREE_ROOT=/^worktree"` (resolve `WORKTREE_ROOT` as a physical path via `pwd -P`; in `project.yml` when the Xcode project sits below the worktree root, normalize the relative parent via `:standardizepath`).
+- **Propagate to SwiftPM targets**: project-level settings in `project.yml`/`.xcodeproj` do not propagate to SwiftPM package targets. Configure the cache and prefix-mapping settings in both `project.yml`/`.xcconfig` (for Xcode IDE builds) and `xcodebuild` invocations (CLI overrides or `-xcconfig`) in build/test scripts.
+- **Stable root SwiftPM package name**: when a repo links a root `Package.swift` as a local package, SwiftPM derives `-package-name` from the worktree directory basename, busting cross-worktree cache keys when worktree directories have different names. Pass `SWIFT_PACKAGE_NAME=<CanonicalPackageName>` on `xcodebuild` (and in `project.yml`).
+- **Verification**: build two separate worktrees against the same `COMPILATION_CACHE_CAS_PATH` and check `CompilationCacheMetrics` on the second build (`~100%` of cacheable tasks). Add `COMPILATION_CACHE_ENABLE_DIAGNOSTIC_REMARKS=YES` only when diagnosing misses; keep it off by default.
