@@ -100,6 +100,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | `david-weng-portfolio` | `../david-weng-portfolio` | Public | TypeScript | Portfolio website |
 | `landing-page` | `../landing-page` | Private | TypeScript | Landing page project |
 | `thedavidweng.github.io` | `../thedavidweng.github.io` | Public | HTML | GitHub Pages root |
+| `playlog` | `../playlog` | Public | TypeScript / Bun | File-first game library, playtime tracker, and `@ChannelGWD` recording archive |
 | `deck-work` | `../deck-work` | Private | TypeScript | Slide decks |
 | `video-work` | `../video-work` | Private | HTML | HyperFrames video compositions |
 | `folio-2025` | `../folio-2025` | Private | JavaScript | Archived 2025 portfolio draft |
