@@ -24,6 +24,8 @@ Repo-scaffolding, CI security, and multi-repo migration standards for `thedavidw
 - Keep non-test comments under 5% of non-blank lines (excluding `//go:`, `//nolint`, `#!`); explain *why*, never *what*.
 - Reuse `thedavidweng/.github` workflows; pin every `uses:` to a 40-char commit SHA (`# vX.Y.Z`).
 - Set top-level `permissions: {}` (or read-only), `persist-credentials: false`, `timeout-minutes`, and `concurrency`.
+- Place private-repo CI by duration: jobs under about two minutes stay on GitHub-hosted runners; merge slower ones into one job on `instabox-medium`, whose free plan limits job starts per day.
+- When GitHub starts no jobs because minutes or billing ran out, run the commands of every required job locally on the exact commit to be merged, and record each command and its result in the PR. When they all pass, merge past the unmet required checks with `gh pr merge --admin`. This covers only jobs that never started: a job that ran and failed still blocks, and so does any other unmet requirement.
 - Give CI the narrowest token that works, scoped to one repo and one purpose; list the exact permissions when asking for one. Use an account-wide token only for one-off setup, never in CI. Remove tokens and workflows that a migration leaves unused.
 - Pass `arbitre --profile default` and `zizmor`; configure weekly Dependabot with `cooldown: default-days: 7` and grouped `github-actions` minor/patch updates.
 - Install project-level skills by reference (`npx skills add <pkg> -a codex` into `.agents/skills/` + gitignored `.claude/skills -> ../.agents/skills`); never copy upstream skill prose into repo docs.
