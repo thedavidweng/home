@@ -18,29 +18,39 @@ checks() {
     elif any(. == "fail" or . == "cancel") then "fail" else "pass" end' 2>/dev/null || echo pending
 }
 
+head_of() { gh pr view "$1" -R "$repo" --json headRefOid --jq .headRefOid 2>/dev/null; }
+
+# Every command that can fail needs its own `||`: `merge` runs in an `if`, where Bash ignores `set -e`.
 merge() {
-  local pr=$1 state draft base head title behind result previous="" deadline=$((SECONDS + 5400))
+  local pr=$1 state draft base head title behind result previous updated deadline=$((SECONDS + 5400))
   IFS=$'\t' read -r state draft base head title < <(gh pr view "$pr" -R "$repo" \
     --json state,isDraft,baseRefName,headRefOid,title --jq '[.state, .isDraft, .baseRefName, .headRefOid, .title] | @tsv' 2>/dev/null)
-  [ "$state" = OPEN ] && [ "$draft" = false ] || { echo "not an open, ready pull request"; return 1; }
+  [ "$state" = OPEN ] && [ "$draft" = false ] && [ -n "$head" ] || { echo "not an open, ready pull request"; return 1; }
 
-  behind=$(gh api "repos/$repo/compare/$base...$head" --jq .behind_by)
-  if [ "$behind" != 0 ]; then
-    gh pr update-branch "$pr" -R "$repo" >/dev/null 2>&1 || { echo "conflicts with $base"; return 1; }
-    while [ "$(gh pr view "$pr" -R "$repo" --json headRefOid --jq .headRefOid)" = "$head" ]; do
-      [ $SECONDS -lt $deadline ] || { echo "the branch update timed out"; return 1; }
-      sleep 2
+  # The base can move while the checks run. Then the tested files are not the merged files, so start again.
+  while true; do
+    behind=$(gh api "repos/$repo/compare/$base...$head" --jq .behind_by 2>/dev/null) && [ -n "$behind" ] ||
+      { echo "cannot compare with $base"; return 1; }
+    if [ "$behind" != 0 ]; then
+      gh pr update-branch "$pr" -R "$repo" >/dev/null 2>&1 || { echo "conflicts with $base"; return 1; }
+      while updated=$(head_of "$pr"); [ -z "$updated" ] || [ "$updated" = "$head" ]; do
+        [ $SECONDS -lt $deadline ] || { echo "the branch update timed out"; return 1; }
+        sleep 2
+      done
+      head=$updated
+    elif [ -n "${result:-}" ]; then
+      break
+    fi
+
+    # Two equal results in a row: checks register one by one after a push.
+    previous=""
+    while result=$(checks "$pr"); [ "$result" = pending ] || [ "$result" != "$previous" ]; do
+      [ $SECONDS -lt $deadline ] || { echo "checks timed out"; return 1; }
+      previous=$result
+      sleep "$poll"
     done
-    head=$(gh pr view "$pr" -R "$repo" --json headRefOid --jq .headRefOid)
-  fi
-
-  # Two equal results in a row: checks register one by one after a push.
-  while result=$(checks "$pr"); [ "$result" = pending ] || [ "$result" != "$previous" ]; do
-    [ $SECONDS -lt $deadline ] || { echo "checks timed out"; return 1; }
-    previous=$result
-    sleep "$poll"
+    [ "$result" = pass ] || { echo "a check failed"; return 1; }
   done
-  [ "$result" = pass ] || { echo "a check failed"; return 1; }
 
   gh pr merge "$pr" -R "$repo" --squash --match-head-commit "$head" --subject "$title (#$pr)" --body "" >/dev/null 2>&1 ||
     { echo "GitHub refused the merge"; return 1; }
