@@ -15,6 +15,7 @@ Active `thedavidweng` repositories (public and private). All paths are relative 
 | --- | --- | --- | --- | --- |
 | `home` | `.` | Public | Shell / Mise | Personal Engineering OS, templates, audit scripts |
 | `.github` | `../.github` | Public | GitHub Actions | Reusable workflows (`dependabot-automerge`, `release-please`, `workflow-lint`) |
+| `ci-repair-action` | `../ci-repair-action` | Public | GitHub Actions / Shell | Action that lets a free model propose a fix for a failed CI run |
 | `skills` | `../skills` | Public | Markdown / Shell | Global reusable agent `SKILL.md` workflows |
 | `dotfiles` | `../dotfiles` | Private | Chezmoi | Workstation setup (`Brewfile`, `mise`, shell, git config) |
 | `infra` | `../infra` | Private | Docker Compose | Server stacks and GitOps deployments |
